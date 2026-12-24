@@ -1,0 +1,21 @@
+{
+  "id": "config",
+  "name": "Config",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "The settings files of a game server as clear forms, for Minecraft, Rust, ARK, Palworld and more.",
+  "provider": "Config\\ConfigProvider",
+  "autoload": { "Config\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "conff",
+    "screens": [
+      { "id": "main", "area": "server", "path": "config", "permission": ["ext.config.view"], "nav": { "label": "Config", "icon": "sliders-horizontal", "order": 40 }, "when": { "runtime": true } },
+      { "id": "owner", "area": "admin", "path": "config", "nav": { "label": "Config", "icon": "sliders-horizontal", "order": 62 } }
+    ]
+  }
+}

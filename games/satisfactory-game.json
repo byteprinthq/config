@@ -1,0 +1,24 @@
+{
+  "id": "satisfactory-game",
+  "game": "Satisfactory",
+  "name": "Players",
+  "about": "The name, passwords and most other settings are set in the game, under Server Manager. They aren't in a text file.",
+  "paths": [
+    "FactoryGame/Saved/Config/LinuxServer/Game.ini",
+    "FactoryGame/Saved/Config/WindowsServer/Game.ini"
+  ],
+  "format": "ini",
+  "caseless": true,
+  "stopped": true,
+  "sources": [
+    "https://satisfactory.wiki.gg/wiki/Dedicated_servers/Configuration_files"
+  ],
+  "groups": [
+    {
+      "name": "Server",
+      "fields": {
+        "[/Script/Engine.GameSession]MaxPlayers": { "name": "Player limit", "kind": "int", "default": "4", "help": "The game is designed for 4. More players can make the server slow and unstable.", "min": 1, "max": 127 }
+      }
+    }
+  ]
+}

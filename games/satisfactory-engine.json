@@ -1,0 +1,31 @@
+{
+  "id": "satisfactory-engine",
+  "game": "Satisfactory",
+  "name": "Saving and connections",
+  "paths": [
+    "FactoryGame/Saved/Config/LinuxServer/Engine.ini",
+    "FactoryGame/Saved/Config/WindowsServer/Engine.ini"
+  ],
+  "format": "ini",
+  "caseless": true,
+  "stopped": true,
+  "sources": [
+    "https://satisfactory.wiki.gg/wiki/Dedicated_servers/Configuration_files"
+  ],
+  "groups": [
+    {
+      "name": "Saving",
+      "fields": {
+        "[/Script/FactoryGame.FGSaveSession]mNumRotatingAutosaves": { "name": "Autosaves to keep", "kind": "int", "default": "3", "min": 1 }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "[/Script/OnlineSubsystemUtils.IpNetDriver]InitialConnectTimeout": { "name": "Timeout for new connections", "kind": "number", "min": 1, "unit": "seconds" },
+        "[/Script/OnlineSubsystemUtils.IpNetDriver]ConnectionTimeout": { "name": "Treat a connection as lost after", "kind": "number", "min": 1, "unit": "seconds" },
+        "[CrashReportClient]bImplicitSend": { "name": "Send crash reports to the developer", "kind": "switch" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "velocity",
+  "game": "Velocity",
+  "name": "Proxy",
+  "paths": [
+    "velocity.toml"
+  ],
+  "format": "toml",
+  "sources": [
+    "https://github.com/PaperMC/Velocity/blob/dev/3.0.0/proxy/src/main/resources/default-velocity.toml"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "motd": { "name": "Message in the server list (MOTD)", "kind": "text", "default": "<#09add3>A Velocity Server", "help": "Written in MiniMessage, for example <red>text</red>." },
+        "show-max-players": { "name": "Player slots shown", "kind": "int", "default": "500", "help": "Display only. Velocity doesn't limit how many people can join.", "min": 0 },
+        "sample-players-in-ping": { "name": "Show player names when hovering over the count", "kind": "switch", "default": "false" },
+        "ping-passthrough": { "name": "Pass through server list details from a backend server", "kind": "choice", "default": "DISABLED", "choices": { "DISABLED": "No", "MODS": "Only the mods", "DESCRIPTION": "Message and mods", "ALL": "Everything" } },
+        "announce-forge": { "name": "Announce Forge support", "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "Backend servers",
+      "fields": {
+        "servers.try": { "name": "Servers players join first, in this order", "kind": "list", "help": "Players are sent to the first one that responds." },
+        "player-info-forwarding-mode": { "name": "Player info forwarding", "kind": "choice", "default": "NONE", "choices": { "NONE": "None", "LEGACY": "Legacy, for 1.12 and older", "BUNGEEGUARD": "BungeeGuard, for 1.12 and older", "MODERN": "Modern, for 1.13 and newer" }, "help": "Without it, all players appear to connect from the proxy." },
+        "forwarding-secret-file": { "name": "Shared secret file", "kind": "text", "default": "forwarding.secret" }
+      }
+    },
+    {
+      "name": "Who can join",
+      "fields": {
+        "online-mode": { "name": "Verify Minecraft accounts", "kind": "switch", "default": "true" },
+        "force-key-authentication": { "name": "Require a signed key", "kind": "switch", "default": "true" },
+        "prevent-client-proxy-connections": { "name": "Block some VPN and proxy connections", "kind": "switch", "default": "false" },
+        "kick-existing-players": { "name": "Kick the existing player on a second login", "kind": "switch", "default": "false" },
+        "advanced.accepts-transfers": { "name": "Accept transfers from other servers", "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "bind": { "name": "Address and port", "kind": "text", "default": "0.0.0.0:25565", "help": "The panel assigns this port to your server.", "pattern": "^\\S+:\\d+$" },
+        "advanced.compression-threshold": { "name": "Compress packets larger than", "kind": "int", "default": "256", "help": "In bytes. -1 turns compression off.", "min": -1 },
+        "advanced.compression-level": { "name": "Compression level", "kind": "int", "default": "-1", "help": "-1 uses the default level.", "min": -1, "max": 9 },
+        "advanced.login-ratelimit": { "name": "Delay between connections from the same address", "kind": "int", "default": "3000", "help": "0 turns it off.", "min": 0, "unit": "ms" },
+        "advanced.connection-timeout": { "name": "Connection timeout", "kind": "int", "default": "5000", "min": 0, "unit": "ms" },
+        "advanced.read-timeout": { "name": "Read timeout", "kind": "int", "default": "30000", "min": 0, "unit": "ms" },
+        "advanced.haproxy-protocol": { "name": "HAProxy protocol", "kind": "switch", "default": "false" },
+        "advanced.tcp-fast-open": { "kind": "switch", "default": "false" },
+        "advanced.enable-reuse-port": { "kind": "switch", "default": "false" },
+        "advanced.bungee-plugin-message-channel": { "name": "Allow the BungeeCord plugin channel", "kind": "switch", "default": "true" }
+      }
+    },
+    {
+      "name": "Other",
+      "fields": {
+        "advanced.failover-on-unexpected-server-disconnect": { "name": "Move players to another server when theirs goes down", "kind": "switch", "default": "true" },
+        "advanced.command-rate-limit": { "name": "Delay between player commands", "kind": "int", "default": "50", "min": 0, "unit": "ms" },
+        "advanced.announce-proxy-commands": { "kind": "switch", "default": "true" },
+        "advanced.log-command-executions": { "name": "Log player commands", "kind": "switch", "default": "false" },
+        "advanced.log-player-connections": { "name": "Log player connections", "kind": "switch", "default": "true" },
+        "enable-player-address-logging": { "name": "Log player IP addresses", "kind": "switch", "default": "true" },
+        "advanced.show-ping-requests": { "kind": "switch", "default": "false" },
+        "query.enabled": { "name": "Query", "kind": "switch", "default": "false", "help": "Lets websites and bots see who is playing." },
+        "query.port": { "name": "Query port", "kind": "int", "default": "25565", "min": 1, "max": 65535 },
+        "query.map": { "kind": "text", "default": "Velocity" },
+        "query.show-plugins": { "name": "Show plugin names in the query", "kind": "switch", "default": "false" }
+      }
+    }
+  ]
+}

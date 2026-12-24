@@ -1,0 +1,93 @@
+{
+  "id": "minecraft-bedrock",
+  "game": "Minecraft Bedrock",
+  "name": "Server settings",
+  "paths": [
+    "server.properties"
+  ],
+  "marks": [
+    "server-portv6",
+    "allow-list",
+    "tick-distance",
+    "texturepack-required"
+  ],
+  "format": "ini",
+  "comments": "below",
+  "sources": [
+    "https://learn.microsoft.com/en-us/minecraft/creator/documents/bedrockserver/server-properties"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "server-name": { "name": "Server name", "kind": "text", "default": "Dedicated Server", "pattern": "^[^;]*$" },
+        "max-players": { "name": "Player limit", "kind": "int", "default": "10", "min": 1 },
+        "enable-lan-visibility": { "name": "Show on the local network", "kind": "switch", "default": "true" }
+      }
+    },
+    {
+      "name": "Gameplay",
+      "fields": {
+        "gamemode": { "name": "Default game mode", "kind": "choice", "default": "survival", "choices": { "survival": "Survival", "creative": "Creative", "adventure": "Adventure" } },
+        "force-gamemode": { "name": "Force the default game mode", "kind": "switch", "default": "false" },
+        "difficulty": { "name": "Difficulty", "kind": "choice", "default": "easy", "choices": { "peaceful": "Peaceful", "easy": "Easy", "normal": "Normal", "hard": "Hard" } },
+        "allow-cheats": { "name": "Allow cheats", "kind": "switch", "default": "false" },
+        "player-idle-timeout": { "name": "Kick idle players", "kind": "int", "default": "30", "help": "0 never kicks anyone.", "min": 0, "unit": "minutes" }
+      }
+    },
+    {
+      "name": "Who can join",
+      "fields": {
+        "allow-list": { "name": "Allowlist", "kind": "switch" },
+        "online-mode": { "name": "Verify Minecraft accounts", "kind": "switch", "default": "true" },
+        "default-player-permission-level": { "name": "Permission level for new players", "kind": "choice", "default": "member", "choices": { "visitor": "Visitor", "member": "Member", "operator": "Operator" } },
+        "texturepack-required": { "name": "Require the resource pack", "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "World",
+      "fields": {
+        "level-name": { "name": "World folder", "kind": "text", "default": "Bedrock level", "help": "A different name starts a different world. The old one stays in its folder.", "filled": true },
+        "level-seed": { "name": "Seed", "kind": "text", "default": "", "help": "Only used when a new world is created. Leave it empty for a random seed." }
+      }
+    },
+    {
+      "name": "Performance",
+      "fields": {
+        "view-distance": { "name": "View distance", "kind": "int", "default": "32", "help": "How far players can see. Lower numbers mean less work for the server.", "min": 5, "unit": "chunks" },
+        "tick-distance": { "name": "Simulation distance", "kind": "int", "default": "4", "help": "Creatures farther away from players than this don't move.", "min": 4, "max": 12, "unit": "chunks" },
+        "max-threads": { "name": "Maximum threads", "kind": "int", "default": "8", "min": 0 }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "server-port": { "name": "Port", "kind": "int", "default": "19132", "help": "The panel assigns this port to your server.", "min": 1, "max": 65535 },
+        "server-portv6": { "name": "IPv6 port", "kind": "int", "default": "19133", "min": 1, "max": 65535 }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Peaceful with friends",
+      "about": "No monsters, and only people on the allowlist can join.",
+      "values": {
+        "difficulty": "peaceful", "allow-list": "true", "online-mode": "true", "allow-cheats": "false"
+      }
+    },
+    {
+      "name": "Hard survival",
+      "about": "Tough monsters and no cheats.",
+      "values": {
+        "difficulty": "hard", "gamemode": "survival", "force-gamemode": "true", "allow-cheats": "false"
+      }
+    },
+    {
+      "name": "Optimized for a small machine",
+      "about": "Shorter distances, so the server has less to do.",
+      "values": {
+        "view-distance": "10", "tick-distance": "4"
+      }
+    }
+  ]
+}

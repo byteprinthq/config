@@ -1,0 +1,59 @@
+{
+  "id": "fivem",
+  "game": "FiveM and RedM",
+  "name": "Server settings",
+  "about": "Resources (\"ensure ...\") and permissions (\"add_ace ...\") aren't shown here. Change them in the text editor.",
+  "paths": [
+    "server.cfg",
+    "server-data/server.cfg"
+  ],
+  "format": "cfg",
+  "caseless": true,
+  "ways": {
+    "onesync": "set",
+    "sv_enforceSteamAuth": "set",
+    "banner_detail": "sets",
+    "tags": "sets",
+    "locale": "sets"
+  },
+  "sources": [
+    "https://docs.fivem.net/docs/server-manual/server-commands/"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "sv_hostname": { "name": "Server name", "kind": "text", "help": "Deprecated: the name now comes from portal.cfx.re." },
+        "banner_detail": { "name": "Image URL", "kind": "text" },
+        "tags": { "kind": "text" },
+        "locale": { "kind": "text" },
+        "gametype": { "name": "Game type shown", "kind": "text" },
+        "mapname": { "name": "Map shown", "kind": "text" },
+        "sv_master1": { "kind": "text" },
+        "sv_lan": { "name": "Local network only", "kind": "switch", "default": "false", "help": "The license key isn't checked then." }
+      }
+    },
+    {
+      "name": "Server",
+      "fields": {
+        "sv_maxClients": { "name": "Player limit", "kind": "int", "help": "More than 32 requires OneSync.", "min": 1, "max": 2048 },
+        "sv_licenseKey": { "name": "License key", "kind": "secret", "help": "From portal.cfx.re." },
+        "onesync": { "name": "OneSync", "kind": "choice", "choices": { "on": "On", "legacy": "Legacy", "off": "Off" }, "help": "Lets the server keep track of all players. Required for more than 32 players." },
+        "sv_enforceGameBuild": { "name": "Game version", "kind": "text", "help": "A number or a short name, for example 3407.", "pattern": "^\\w*$" },
+        "rcon_password": { "name": "Remote console password", "kind": "secret", "help": "Without a password, the remote console is off." }
+      }
+    },
+    {
+      "name": "Security",
+      "fields": {
+        "sv_scriptHookAllowed": { "name": "Allow Script Hook", "kind": "switch", "default": "false", "help": "Best left off. It makes the server vulnerable to attacks." },
+        "sv_endpointPrivacy": { "name": "Hide player IP addresses", "kind": "switch" },
+        "sv_pureLevel": { "name": "Modified game files", "kind": "choice", "choices": { "1": "Only audio and known graphics mods", "2": "Not allowed" } },
+        "sv_enforceSteamAuth": { "name": "Require Steam", "kind": "switch", "default": "false" },
+        "sv_authMinTrust": { "kind": "int", "default": "1", "min": 1, "max": 5 },
+        "sv_authMaxVariance": { "kind": "int", "default": "5", "min": 1, "max": 5 },
+        "sv_requestParanoia": { "kind": "int", "default": "0" }
+      }
+    }
+  ]
+}

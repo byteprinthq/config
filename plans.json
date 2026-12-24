@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "games": [
+    "minecraft-java",
+    "minecraft-proxy",
+    "minecraft-bedrock",
+    "palworld",
+    "ark-se",
+    "ark-sa",
+    "valheim",
+    "rust",
+    "cs2",
+    "garrysmod",
+    "terraria",
+    "satisfactory",
+    "factorio",
+    "zomboid",
+    "fivem"
+  ],
+  "closing": "stays",
+  "limits": {}
+}

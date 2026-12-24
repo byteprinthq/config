@@ -1,0 +1,116 @@
+{
+  "id": "ark-settings",
+  "game": "ARK",
+  "name": "Server and rules",
+  "paths": [
+    "ShooterGame/Saved/Config/LinuxServer/GameUserSettings.ini",
+    "ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini"
+  ],
+  "format": "ini",
+  "caseless": true,
+  "stopped": true,
+  "sources": [
+    "https://ark.wiki.gg/wiki/Server_configuration"
+  ],
+  "groups": [
+    {
+      "name": "Server",
+      "fields": {
+        "[SessionSettings]SessionName": { "name": "Server name", "kind": "text" },
+        "[/Script/Engine.GameSession]MaxPlayers": { "name": "Player limit", "kind": "int", "default": "70", "help": "Survival Ascended takes this from the startup command instead.", "min": 1 },
+        "[ServerSettings]ServerPassword": { "name": "Join password", "kind": "secret", "default": "", "help": "Leave it empty to let anyone join." },
+        "[ServerSettings]ServerAdminPassword": { "name": "Admin password", "kind": "secret" },
+        "[ServerSettings]SpectatorPassword": { "name": "Spectator password", "kind": "secret", "default": "" },
+        "[ServerSettings]AutoSavePeriodMinutes": { "name": "World save interval", "kind": "number", "default": "15.0", "help": "0 saves constantly.", "min": 0, "unit": "minutes" },
+        "[ServerSettings]KickIdlePlayersPeriod": { "name": "Kick idle players", "kind": "int", "help": "Only works with -EnableIdlePlayerKick in the startup command.", "min": 0, "unit": "seconds" },
+        "[ServerSettings]AdminLogging": { "name": "Show admin commands in chat", "kind": "switch", "default": "False" }
+      }
+    },
+    {
+      "name": "Rules",
+      "fields": {
+        "[ServerSettings]serverPVE": { "name": "Players can't hurt each other (PvE)", "kind": "switch", "default": "False" },
+        "[ServerSettings]ServerHardcore": { "name": "Hardcore", "kind": "switch", "default": "False", "help": "Players who die start again at level 1." },
+        "[ServerSettings]DifficultyOffset": { "name": "Difficulty", "kind": "number", "default": "1.0", "min": 0 },
+        "[ServerSettings]OverrideOfficialDifficulty": { "name": "Difficulty override", "kind": "number", "default": "0.0", "help": "5 allows regular creatures up to level 150. 0 turns this off.", "min": 0 },
+        "[ServerSettings]AllowThirdPersonPlayer": { "name": "Third-person view", "kind": "switch", "default": "True" },
+        "[ServerSettings]ServerCrosshair": { "name": "Crosshair", "kind": "switch", "default": "True" },
+        "[ServerSettings]ShowMapPlayerLocation": { "name": "Show your position on the map", "kind": "switch", "default": "True" },
+        "[ServerSettings]AllowHitMarkers": { "name": "Show hit markers", "kind": "switch", "default": "True" },
+        "[ServerSettings]ShowFloatingDamageText": { "name": "Show damage numbers", "kind": "switch", "default": "False" },
+        "[ServerSettings]ServerForceNoHUD": { "kind": "switch", "default": "False" },
+        "[ServerSettings]EnablePvPGamma": { "name": "Players can change the brightness in PvP", "kind": "switch", "default": "False" },
+        "[ServerSettings]AllowFlyerCarryPvE": { "name": "Flyers can carry wild creatures in PvE", "kind": "switch", "default": "False" },
+        "[ServerSettings]AlwaysNotifyPlayerLeft": { "name": "Announce when a player leaves", "kind": "switch", "default": "False" },
+        "[ServerSettings]DontAlwaysNotifyPlayerJoined": { "name": "Don't announce when a player joins", "kind": "switch", "default": "False" },
+        "[ServerSettings]globalVoiceChat": { "name": "Global voice chat", "kind": "switch", "default": "False" },
+        "[ServerSettings]DisableStructureDecayPvE": { "name": "Structures don't decay in PvE", "kind": "switch", "default": "False" }
+      }
+    },
+    {
+      "name": "Progression speed",
+      "fields": {
+        "[ServerSettings]XPMultiplier": { "name": "Experience", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[ServerSettings]TamingSpeedMultiplier": { "name": "Taming speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[ServerSettings]HarvestAmountMultiplier": { "name": "Harvest amount", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[ServerSettings]HarvestHealthMultiplier": { "name": "Resource durability", "kind": "number", "default": "1.0", "help": "Higher numbers mean more hits and more resources in total.", "min": 0 },
+        "[ServerSettings]ItemStackSizeMultiplier": { "name": "Stack size", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]ResourcesRespawnPeriodMultiplier": { "kind": "number", "default": "1.0" },
+        "[ServerSettings]DayTimeSpeedScale": { "name": "Daytime speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[ServerSettings]NightTimeSpeedScale": { "name": "Nighttime speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[ServerSettings]DayCycleSpeedScale": { "name": "Day and night cycle speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 }
+      }
+    },
+    {
+      "name": "Combat and survival",
+      "fields": {
+        "[ServerSettings]PlayerDamageMultiplier": { "name": "Damage dealt by players", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]PlayerResistanceMultiplier": { "name": "Damage taken by players", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]DinoDamageMultiplier": { "name": "Damage dealt by creatures", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]DinoResistanceMultiplier": { "name": "Damage taken by creatures", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]StructureDamageMultiplier": { "name": "Damage dealt by structures, such as spikes", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]StructureResistanceMultiplier": { "name": "Damage taken by structures", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]PlayerCharacterFoodDrainMultiplier": { "name": "Player hunger rate", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[ServerSettings]PlayerCharacterWaterDrainMultiplier": { "kind": "number", "default": "1.0" },
+        "[ServerSettings]PlayerCharacterStaminaDrainMultiplier": { "kind": "number", "default": "1.0" },
+        "[ServerSettings]PlayerCharacterHealthRecoveryMultiplier": { "name": "Player health regeneration", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[ServerSettings]DinoCountMultiplier": { "name": "Number of creatures", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[ServerSettings]MaxTamedDinos": { "name": "Tamed creature limit for the server", "kind": "int", "min": 0 }
+      }
+    },
+    {
+      "name": "Transfers between servers",
+      "fields": {
+        "[ServerSettings]noTributeDownloads": { "name": "Block all incoming transfers", "kind": "switch", "default": "False" },
+        "[ServerSettings]PreventDownloadSurvivors": { "name": "Block incoming characters", "kind": "switch", "default": "False" },
+        "[ServerSettings]PreventDownloadItems": { "name": "Block incoming items", "kind": "switch", "default": "False" },
+        "[ServerSettings]PreventDownloadDinos": { "name": "Block incoming creatures", "kind": "switch", "default": "False" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "[SessionSettings]Port": { "name": "Port", "kind": "int", "default": "7777", "help": "The panel assigns this port to your server.", "min": 1, "max": 65535 },
+        "[SessionSettings]QueryPort": { "name": "Query port", "kind": "int", "default": "27015", "min": 1, "max": 65535 },
+        "[ServerSettings]RCONEnabled": { "name": "Remote console (RCON)", "kind": "switch", "help": "Lets programs send commands. The connection isn't encrypted." },
+        "[ServerSettings]RCONPort": { "name": "Remote console port", "kind": "int", "min": 1, "max": 65535 }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Relaxed with friends",
+      "about": "No fighting between players, and everything is faster.",
+      "values": {
+        "[ServerSettings]serverPVE": "true", "[ServerSettings]ServerHardcore": "false", "[ServerSettings]XPMultiplier": "3.0", "[ServerSettings]TamingSpeedMultiplier": "5.0", "[ServerSettings]HarvestAmountMultiplier": "3.0", "[ServerSettings]DisableStructureDecayPvE": "true"
+      }
+    },
+    {
+      "name": "Hard survival",
+      "about": "Tougher creatures, back to level 1 on death, and no position on the map.",
+      "values": {
+        "[ServerSettings]ServerHardcore": "true", "[ServerSettings]OverrideOfficialDifficulty": "5.0", "[ServerSettings]DinoDamageMultiplier": "1.5", "[ServerSettings]ServerCrosshair": "false", "[ServerSettings]ShowMapPlayerLocation": "false"
+      }
+    }
+  ]
+}

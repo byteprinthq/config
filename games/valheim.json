@@ -1,0 +1,35 @@
+{
+  "id": "valheim",
+  "game": "Valheim",
+  "name": "Startup options",
+  "about": "Valheim has no settings file. These are the startup options from the Startup page.",
+  "format": "startup",
+  "eggs": [
+    "valheim"
+  ],
+  "sources": [
+    "https://valheimgame.com/support/a-guide-to-dedicated-servers/",
+    "https://github.com/pelican-eggs/games-steamcmd/tree/main/valheim"
+  ],
+  "groups": [
+    {
+      "name": "Server",
+      "fields": {
+        "SERVER_NAME": { "name": "Server name", "kind": "text" },
+        "PASSWORD": { "name": "Join password", "kind": "secret", "help": "At least 5 characters." },
+        "PUBLIC_SERVER": { "name": "Show in the server list", "kind": "switch", "default": "1", "help": "When this is off, people join using the address.", "on": "1", "off": "0" },
+        "ENABLE_CROSSPLAY": { "name": "Crossplay", "kind": "switch", "help": "When this is off, only players from Steam can join.", "on": "1", "off": "0" },
+        "WORLD": { "name": "World name", "kind": "text", "help": "A different name starts a different world." }
+      }
+    },
+    {
+      "name": "Saving",
+      "fields": {
+        "BACKUP_INTERVAL": { "name": "World save interval", "kind": "int", "default": "1800", "min": 0, "unit": "seconds" },
+        "BACKUP_COUNT": { "name": "Backups to keep", "kind": "int", "default": "4", "min": 0 },
+        "BACKUP_SHORTTIME": { "name": "First backup interval", "kind": "int", "default": "7200", "min": 0, "unit": "seconds" },
+        "BACKUP_LONGTIME": { "name": "Later backup interval", "kind": "int", "default": "43200", "min": 0, "unit": "seconds" }
+      }
+    }
+  ]
+}

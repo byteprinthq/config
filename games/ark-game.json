@@ -1,0 +1,78 @@
+{
+  "id": "ark-game",
+  "game": "ARK",
+  "name": "Breeding, experience and more",
+  "paths": [
+    "ShooterGame/Saved/Config/LinuxServer/Game.ini",
+    "ShooterGame/Saved/Config/WindowsServer/Game.ini"
+  ],
+  "format": "ini",
+  "caseless": true,
+  "stopped": true,
+  "sources": [
+    "https://ark.wiki.gg/wiki/Server_configuration"
+  ],
+  "groups": [
+    {
+      "name": "Breeding",
+      "fields": {
+        "[/Script/ShooterGame.ShooterGameMode]MatingIntervalMultiplier": { "kind": "number", "default": "1.0" },
+        "[/Script/ShooterGame.ShooterGameMode]EggHatchSpeedMultiplier": { "name": "Hatching speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]BabyMatureSpeedMultiplier": { "name": "Growth speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]BabyFoodConsumptionSpeedMultiplier": { "name": "Food needed by young creatures", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]BabyCuddleIntervalMultiplier": { "kind": "number", "default": "1.0" },
+        "[/Script/ShooterGame.ShooterGameMode]LayEggIntervalMultiplier": { "name": "Time between matings", "kind": "number", "default": "1.0", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]bDisableDinoBreeding": { "name": "Disable breeding", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bDisableDinoTaming": { "name": "Disable taming", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bDisableDinoRiding": { "name": "Disable riding", "kind": "switch", "default": "False" }
+      }
+    },
+    {
+      "name": "Experience",
+      "fields": {
+        "[/Script/ShooterGame.ShooterGameMode]KillXPMultiplier": { "name": "Experience from kills", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]HarvestXPMultiplier": { "name": "Experience from gathering", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]CraftXPMultiplier": { "name": "Experience from crafting", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]GenericXPMultiplier": { "name": "Experience over time", "kind": "number", "default": "1.0", "help": "Higher numbers give more.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]SpecialXPMultiplier": { "kind": "number", "default": "1.0" },
+        "[/Script/ShooterGame.ShooterGameMode]bAutoUnlockAllEngrams": { "name": "All engrams unlocked from the start", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bAllowUnlimitedRespecs": { "name": "Unlimited respecs", "kind": "switch", "default": "False" }
+      }
+    },
+    {
+      "name": "Items and environment",
+      "fields": {
+        "[/Script/ShooterGame.ShooterGameMode]GlobalSpoilingTimeMultiplier": { "name": "Time until food spoils", "kind": "number", "default": "1.0", "help": "Higher numbers are slower.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]GlobalItemDecompositionTimeMultiplier": { "name": "Time until dropped items despawn", "kind": "number", "default": "1.0", "help": "Higher numbers are slower.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]GlobalCorpseDecompositionTimeMultiplier": { "name": "Time until corpses despawn", "kind": "number", "default": "1.0", "help": "Higher numbers are slower.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]CropGrowthSpeedMultiplier": { "name": "Crop growth speed", "kind": "number", "default": "1.0", "help": "Higher numbers are faster.", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]FuelConsumptionIntervalMultiplier": { "kind": "number", "default": "1.0" },
+        "[/Script/ShooterGame.ShooterGameMode]SupplyCrateLootQualityMultiplier": { "kind": "number", "default": "1.0" },
+        "[/Script/ShooterGame.ShooterGameMode]FishingLootQualityMultiplier": { "name": "Fishing loot quality", "kind": "number", "default": "1.0", "min": 1, "max": 5 },
+        "[/Script/ShooterGame.ShooterGameMode]bDisableLootCrates": { "name": "Disable loot crates", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bDisableStructurePlacementCollision": { "name": "Structures can clip into the ground", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bUseCorpseLocator": { "name": "Beam of light above your corpse", "kind": "switch", "default": "True" }
+      }
+    },
+    {
+      "name": "Tribes",
+      "fields": {
+        "[/Script/ShooterGame.ShooterGameMode]MaxNumberOfPlayersInTribe": { "kind": "int", "min": 0 },
+        "[/Script/ShooterGame.ShooterGameMode]bDisableFriendlyFire": { "name": "No friendly fire within a tribe", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bPvEDisableFriendlyFire": { "name": "No friendly fire within a tribe in PvE", "kind": "switch", "default": "False" },
+        "[/Script/ShooterGame.ShooterGameMode]bAllowUnclaimDinos": { "name": "Tamed creatures can be unclaimed", "kind": "switch", "default": "True" },
+        "[/Script/ShooterGame.ShooterGameMode]bUseSingleplayerSettings": { "name": "Single-player balance", "kind": "switch", "default": "False" }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Relaxed with friends",
+      "about": "Young creatures grow up faster and food lasts longer.",
+      "values": {
+        "[/Script/ShooterGame.ShooterGameMode]EggHatchSpeedMultiplier": "10.0", "[/Script/ShooterGame.ShooterGameMode]BabyMatureSpeedMultiplier": "10.0", "[/Script/ShooterGame.ShooterGameMode]GlobalSpoilingTimeMultiplier": "2.0", "[/Script/ShooterGame.ShooterGameMode]bDisableFriendlyFire": "true"
+      }
+    }
+  ],
+  "begin": true
+}

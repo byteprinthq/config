@@ -1,0 +1,45 @@
+{
+  "id": "rust",
+  "game": "Rust",
+  "name": "Server settings",
+  "about": "Settings here override the startup command. The file may be empty at first. Add the settings you want to change.",
+  "paths": [
+    "server/*/cfg/server.cfg"
+  ],
+  "format": "cfg",
+  "caseless": true,
+  "sources": [
+    "https://wiki.facepunch.com/rust/Creating-a-server"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "server.hostname": { "name": "Server name", "kind": "text" },
+        "server.description": { "name": "Description", "kind": "text" },
+        "server.url": { "name": "Website", "kind": "text" },
+        "server.headerimage": { "name": "Image URL", "kind": "text" }
+      }
+    },
+    {
+      "name": "World",
+      "fields": {
+        "server.maxplayers": { "name": "Player limit", "kind": "int", "min": 1 },
+        "server.level": { "name": "Map", "kind": "text", "default": "Procedural Map" },
+        "server.seed": { "name": "Seed", "kind": "int", "help": "A different seed creates a different map.", "min": 0, "max": 2147483647 },
+        "server.worldsize": { "name": "Map size", "kind": "int", "help": "Larger maps need more memory and disk space.", "min": 1000, "max": 6000 }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "server.port": { "name": "Port", "kind": "int", "default": "28015", "help": "The panel assigns this port to your server.", "min": 1, "max": 65535 },
+        "server.queryport": { "name": "Query port", "kind": "int", "min": 1, "max": 65535 },
+        "rcon.port": { "name": "Remote console port", "kind": "int", "min": 1, "max": 65535 },
+        "rcon.password": { "name": "Remote console password", "kind": "secret", "help": "Anyone who has it controls the whole server, so make it long." },
+        "rcon.web": { "kind": "switch", "on": "1", "off": "0" }
+      }
+    }
+  ],
+  "begin": true
+}

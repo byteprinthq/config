@@ -1,0 +1,38 @@
+# This is the main configuration file.
+# Have a look at it.
+
+settings:
+  debug: false
+  sample-count: 12
+  restart-script: ./start.sh
+  attribute:
+    maxHealth:
+      max: 1024.0
+messages:
+  whitelist: You are not whitelisted on this server!
+  outdated-client: 'Outdated client! Please use {0}'
+  server-full: "The server is full!\nCome back later" # two lines
+  long: this text goes on
+    in the next line
+  block: |-
+    one
+
+    two
+commands:
+  spam-exclusions:
+  - /skill
+  - "/tell: me"
+  log: true
+  replace-commands: []
+  aliases: {}
+world-settings:
+  default:
+    verbose: false
+    'quoted.key': 'it''s'
+    mob-spawn-range: 8
+    nothing:
+    maps:
+    - a: 1
+      b: 2
+    - a: 3
+config-version: 12

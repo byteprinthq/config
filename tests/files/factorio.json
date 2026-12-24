@@ -1,0 +1,20 @@
+{
+  "name": "Iron \"and\" copper",
+  "tags": [ "game", "tags" ],
+
+  "_comment_max_players": "0 means no limit.",
+  "max_players": 0,
+  "visibility": {
+    "public": true, // on the list
+    "lan": true
+  },
+  "password": "",
+  "admins": [
+    "maria",
+    "jonas"
+  ],
+  "mixed": [1, {"a": [true, null]}],
+  "big": 123456789012345678901234567890,
+  "nothing": {},
+  "allow_commands": "admins-only"
+}

@@ -1,0 +1,164 @@
+{
+  "id": "minecraft-java",
+  "game": "Minecraft Java",
+  "name": "Server settings",
+  "paths": [
+    "server.properties"
+  ],
+  "format": "properties",
+  "icon": true,
+  "sources": [
+    "https://minecraft.wiki/w/Server.properties",
+    "https://docs.papermc.io/paper/reference/server-properties"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "motd": { "name": "Message in the server list (MOTD)", "kind": "motd", "default": "A Minecraft Server" },
+        "max-players": { "name": "Player limit", "kind": "int", "default": "20", "min": 0 },
+        "enable-status": { "name": "Show the server as online", "kind": "switch", "default": "true", "help": "When this is off, the server looks offline in the list, but people can still join.", "since": "1.16" },
+        "hide-online-players": { "name": "Hide player names in the server list", "kind": "switch", "default": "false", "since": "1.18" },
+        "enable-legacy-status": { "kind": "switch", "default": "true", "since": "26.4" },
+        "status-contact-details": { "kind": "text", "default": "", "since": "26.4" },
+        "bug-report-link": { "name": "Bug report link", "kind": "text", "default": "", "help": "Shown in the game menu under \"Server Links\".", "since": "1.21" }
+      }
+    },
+    {
+      "name": "Gameplay",
+      "fields": {
+        "gamemode": { "name": "Default game mode", "kind": "choice", "default": "survival", "choices": { "survival": "Survival", "creative": "Creative", "adventure": "Adventure", "spectator": "Spectator" } },
+        "force-gamemode": { "name": "Force the default game mode", "kind": "switch", "default": "false", "help": "Players who rejoin always start in the game mode set above." },
+        "difficulty": { "name": "Difficulty", "kind": "choice", "default": "easy", "choices": { "peaceful": "Peaceful", "easy": "Easy", "normal": "Normal", "hard": "Hard" } },
+        "hardcore": { "name": "Hardcore", "kind": "switch", "default": "false", "help": "Players who die can only spectate from then on.", "since": "1.3.1" },
+        "pvp": { "name": "Players can hurt each other (PvP)", "kind": "switch", "help": "Since 1.21.9 this is a game rule instead.", "until": "1.21.9" },
+        "allow-flight": { "name": "Allow flight", "kind": "switch", "default": "false", "help": "When this is off, the server kicks players who appear to be flying, sometimes by mistake." },
+        "spawn-protection": { "name": "Spawn protection", "kind": "int", "default": "16", "help": "Only operators can build near the spawn. 16 protects a 33 by 33 block square, and 0 turns it off. Requires at least one operator.", "min": 0, "unit": "blocks", "since": "1.4.2" },
+        "player-idle-timeout": { "name": "Kick idle players", "kind": "int", "default": "0", "help": "0 never kicks anyone.", "min": 0, "unit": "minutes" },
+        "enable-command-block": { "name": "Enable command blocks", "kind": "switch", "help": "Since 1.21.9 this is a game rule instead.", "until": "1.21.9" },
+        "spawn-monsters": { "name": "Spawn monsters", "kind": "switch", "help": "Since 1.21.9 this is a game rule instead.", "until": "1.21.9" },
+        "spawn-animals": { "name": "Spawn animals", "kind": "switch", "until": "1.21.2" },
+        "spawn-npcs": { "name": "Spawn villagers", "kind": "switch", "until": "1.21.2" },
+        "allow-nether": { "name": "Allow the Nether", "kind": "switch", "help": "Since 1.21.9 this is a game rule instead.", "until": "1.21.9" }
+      }
+    },
+    {
+      "name": "Who can join",
+      "fields": {
+        "white-list": { "name": "Whitelist", "kind": "switch", "help": "Only players on the whitelist can join. On by default since 26.3." },
+        "enforce-whitelist": { "name": "Kick players who aren't on the whitelist", "kind": "switch", "default": "false" },
+        "online-mode": { "name": "Verify Minecraft accounts", "kind": "switch", "default": "true", "help": "When this is off, anyone can join under any name, including yours. Only turn it off behind a proxy that verifies accounts itself." },
+        "enforce-secure-profile": { "name": "Require a signed key", "kind": "switch", "default": "true", "help": "The key is signed by Mojang.", "since": "1.19" },
+        "prevent-proxy-connections": { "name": "Block some VPN and proxy connections", "kind": "switch", "default": "false", "since": "1.11" },
+        "accepts-transfers": { "name": "Accept transfers from other servers", "kind": "switch", "default": "false", "since": "1.20.5" },
+        "enable-code-of-conduct": { "name": "Show a code of conduct when players join", "kind": "switch", "default": "false", "help": "The texts are files in the \"codeofconduct\" folder, one per language, for example en_us.txt.", "since": "1.21.9" },
+        "op-permission-level": { "name": "Operator permission level", "kind": "int", "default": "4", "min": 0, "max": 4, "since": "1.6.1" },
+        "function-permission-level": { "name": "Function permission level", "kind": "int", "default": "2", "min": 1, "max": 4, "since": "1.14.4" }
+      }
+    },
+    {
+      "name": "World",
+      "fields": {
+        "level-name": { "name": "World folder", "kind": "text", "default": "world", "help": "A different name starts a different world. The old one stays in its folder.", "filled": true },
+        "level-seed": { "name": "Seed", "kind": "text", "default": "", "help": "Only used when a new world is created. Leave it empty for a random seed." },
+        "level-type": { "name": "World type", "kind": "choice", "default": "minecraft:normal", "choices": { "minecraft:normal": "Normal", "minecraft:flat": "Flat", "minecraft:large_biomes": "Large biomes", "minecraft:amplified": "Amplified", "minecraft:single_biome_surface": "Single biome" }, "help": "Only used when a new world is created.", "since": "1.1" },
+        "generate-structures": { "name": "Generate structures, such as villages", "kind": "switch", "default": "true", "since": "1.1" },
+        "generator-settings": { "name": "World generator settings", "kind": "text", "default": "{}", "help": "Written as JSON.", "since": "1.8" },
+        "max-world-size": { "name": "Maximum world size", "kind": "int", "default": "29999984", "help": "Measured from the center.", "min": 1, "max": 29999984, "unit": "blocks" },
+        "initial-enabled-packs": { "name": "Data packs enabled in a new world", "kind": "text", "default": "vanilla", "help": "Separated by commas.", "since": "1.19.3" },
+        "initial-disabled-packs": { "name": "Data packs disabled in a new world", "kind": "text", "default": "", "help": "Separated by commas.", "since": "1.19.3" }
+      }
+    },
+    {
+      "name": "Performance",
+      "fields": {
+        "view-distance": { "name": "View distance", "kind": "int", "default": "10", "help": "How far players can see. Lower numbers mean less work for the server.", "min": 3, "max": 32, "unit": "chunks" },
+        "simulation-distance": { "name": "Simulation distance", "kind": "int", "default": "10", "help": "Creatures farther away from players than this don't move.", "min": 3, "max": 32, "unit": "chunks", "since": "1.18" },
+        "entity-broadcast-range-percentage": { "name": "Entity view distance", "kind": "int", "default": "100", "help": "As a percentage of the default distance.", "min": 10, "max": 1000, "since": "1.16" },
+        "pause-when-empty-seconds": { "name": "Pause when the server is empty", "kind": "int", "help": "After this many seconds. Minecraft's default is 60. Paper's is -1, which means never, because plugins may not expect a pause.", "unit": "seconds", "since": "1.21.2" },
+        "max-tick-time": { "name": "Stop a frozen server", "kind": "int", "default": "60000", "help": "The server shuts itself down after being unresponsive for this long. -1 turns this off.", "min": -1, "unit": "ms" },
+        "network-compression-threshold": { "name": "Compress packets larger than", "kind": "int", "default": "256", "help": "In bytes. -1 turns compression off.", "min": -1, "since": "1.8" },
+        "sync-chunk-writes": { "name": "Write world saves to disk immediately", "kind": "switch", "default": "true", "help": "Usually has no effect on Paper.", "since": "1.16" },
+        "region-file-compression": { "name": "World file compression", "kind": "choice", "default": "deflate", "choices": { "deflate": "deflate", "lz4": "lz4", "none": "none" }, "help": "\"none\" uses much more disk space.", "since": "1.20.5" },
+        "use-native-transport": { "name": "Optimized networking on Linux", "kind": "switch", "default": "true" },
+        "max-chained-neighbor-updates": { "name": "Maximum chained block updates", "kind": "int", "default": "1000000", "help": "A negative number removes the limit.", "since": "1.19" }
+      }
+    },
+    {
+      "name": "Resource pack",
+      "fields": {
+        "resource-pack": { "name": "Resource pack URL", "kind": "text", "default": "" },
+        "resource-pack-sha1": { "name": "Resource pack checksum", "kind": "text", "default": "", "help": "SHA-1, 40 characters. Makes sure players get the right file.", "pattern": "^([0-9a-fA-F]{40})?$" },
+        "resource-pack-id": { "name": "Resource pack ID", "kind": "text", "default": "", "help": "A UUID.", "since": "1.20.3" },
+        "require-resource-pack": { "name": "Require the resource pack", "kind": "switch", "default": "false", "help": "Players who decline it are kicked.", "since": "1.17" },
+        "resource-pack-prompt": { "name": "Resource pack prompt", "kind": "text", "default": "", "since": "1.17" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "server-port": { "name": "Port", "kind": "int", "default": "25565", "help": "The panel assigns this port to your server.", "min": 1, "max": 65535 },
+        "server-ip": { "name": "Address to listen on", "kind": "text", "default": "", "help": "Leave it empty unless you know you need it." },
+        "rate-limit": { "name": "Packet limit per player", "kind": "int", "default": "0", "help": "Players who send more are kicked. 0 means no limit.", "min": 0, "since": "1.16.2" },
+        "chat-spam-threshold-seconds": { "name": "Kick players who send too many messages", "kind": "int", "default": "10", "help": "0 turns it off.", "min": 0, "since": "26.2" },
+        "command-spam-threshold-seconds": { "name": "Kick players who send too many commands", "kind": "int", "default": "10", "help": "0 turns it off.", "min": 0, "since": "26.2" },
+        "log-ips": { "name": "Log player IP addresses", "kind": "switch", "default": "true", "since": "1.20.2" },
+        "allowed-connection-ids": { "kind": "text", "default": "", "since": "26.4" },
+        "key-rotation-period-seconds": { "kind": "int", "since": "26.4" },
+        "text-filtering-config": { "name": "Text filter settings file", "kind": "text", "default": "", "since": "1.16.4" },
+        "text-filtering-version": { "kind": "int", "default": "0", "min": 0, "max": 1, "since": "1.21.2" }
+      }
+    },
+    {
+      "name": "Remote access",
+      "fields": {
+        "enable-rcon": { "name": "Remote console (RCON)", "kind": "switch", "default": "false", "help": "Lets programs send commands. The connection isn't encrypted." },
+        "rcon.password": { "name": "Remote console password", "kind": "secret", "default": "", "help": "Anyone who has it controls the whole server, so make it long." },
+        "rcon.port": { "name": "Remote console port", "kind": "int", "default": "25575", "min": 1, "max": 65535 },
+        "broadcast-rcon-to-ops": { "name": "Show remote console commands to operators", "kind": "switch", "default": "true" },
+        "broadcast-console-to-ops": { "name": "Show console commands to operators", "kind": "switch", "default": "true" },
+        "enable-query": { "name": "Query", "kind": "switch", "default": "false", "help": "Lets websites and bots see who is playing." },
+        "query.port": { "name": "Query port", "kind": "int", "default": "25565", "min": 1, "max": 65535 },
+        "management-server-enabled": { "name": "Management protocol", "kind": "switch", "default": "false", "since": "1.21.9" },
+        "management-server-host": { "kind": "text", "default": "localhost", "since": "1.21.9" },
+        "management-server-port": { "kind": "int", "default": "0", "min": 0, "max": 65535, "since": "1.21.9" },
+        "management-server-secret": { "name": "Management protocol secret", "kind": "secret", "default": "", "help": "If this is empty, the server generates one.", "since": "1.21.9" },
+        "management-server-tls-enabled": { "kind": "switch", "default": "true", "since": "1.21.9" },
+        "management-server-tls-keystore": { "kind": "text", "default": "", "since": "1.21.9" },
+        "management-server-tls-keystore-password": { "kind": "secret", "default": "", "since": "1.21.9" },
+        "status-heartbeat-interval": { "kind": "int", "default": "0", "since": "1.21.9" },
+        "enable-jmx-monitoring": { "name": "Java monitoring (JMX)", "kind": "switch", "default": "false", "since": "1.16" }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Peaceful with friends",
+      "about": "No monsters, and only people on the whitelist can join.",
+      "values": {
+        "difficulty": "peaceful", "gamemode": "survival", "hardcore": "false", "white-list": "true", "enforce-whitelist": "true", "online-mode": "true"
+      }
+    },
+    {
+      "name": "Hard survival",
+      "about": "Tough monsters and only one life.",
+      "values": {
+        "difficulty": "hard", "gamemode": "survival", "force-gamemode": "true", "hardcore": "true", "spawn-protection": "0"
+      }
+    },
+    {
+      "name": "Creative building",
+      "about": "Everyone has every block and can fly.",
+      "values": {
+        "gamemode": "creative", "force-gamemode": "true", "difficulty": "peaceful", "allow-flight": "true"
+      }
+    },
+    {
+      "name": "Optimized for a small machine",
+      "about": "Shorter distances, so the server has less to do.",
+      "values": {
+        "view-distance": "6", "simulation-distance": "4", "entity-broadcast-range-percentage": "70"
+      }
+    }
+  ]
+}

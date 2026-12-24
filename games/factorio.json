@@ -1,0 +1,71 @@
+{
+  "id": "factorio",
+  "game": "Factorio",
+  "name": "Server settings",
+  "paths": [
+    "data/server-settings.json",
+    "server-settings.json"
+  ],
+  "format": "json",
+  "template": "data/server-settings.example.json",
+  "sources": [
+    "https://github.com/wube/factorio-data/blob/master/server-settings.example.json",
+    "https://wiki.factorio.com/Multiplayer"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "name": { "name": "Server name", "kind": "text" },
+        "description": { "name": "Description", "kind": "text", "long": 5000 },
+        "tags": { "name": "Server list tags", "kind": "list" },
+        "visibility.public": { "name": "Show in the server list", "kind": "switch", "help": "Requires your factorio.com username and token below." },
+        "visibility.lan": { "name": "Show on the local network", "kind": "switch" },
+        "username": { "name": "Your factorio.com username", "kind": "text", "default": "" },
+        "token": { "name": "Your factorio.com token", "kind": "secret", "default": "", "help": "Used instead of the password." },
+        "password": { "name": "Your factorio.com password", "kind": "secret", "default": "", "help": "Not needed if you use a token." }
+      }
+    },
+    {
+      "name": "Who can join",
+      "fields": {
+        "game_password": { "name": "Join password", "kind": "secret", "default": "", "help": "Leave it empty to let anyone join." },
+        "max_players": { "name": "Player limit", "kind": "int", "default": "0", "help": "0 means no limit. Admins can always join.", "min": 0 },
+        "require_user_verification": { "name": "Verify accounts with factorio.com", "kind": "switch", "default": "true" },
+        "ignore_player_limit_for_returning_players": { "name": "Returning players can join a full server", "kind": "switch", "default": "false" },
+        "afk_autokick_interval": { "name": "Kick idle players", "kind": "int", "default": "0", "help": "0 never kicks anyone.", "min": 0, "unit": "minutes" },
+        "allow_commands": { "kind": "text", "default": "admins-only" }
+      }
+    },
+    {
+      "name": "Pausing and autosaves",
+      "fields": {
+        "auto_pause": { "name": "Pause when the server is empty", "kind": "switch", "default": "true" },
+        "auto_pause_when_players_connect": { "name": "Pause while a player connects", "kind": "switch", "default": "false" },
+        "only_admins_can_pause_the_game": { "name": "Only admins can pause", "kind": "switch", "default": "true" },
+        "autosave_interval": { "name": "World save interval", "kind": "int", "default": "10", "min": 1, "unit": "minutes" },
+        "autosave_slots": { "name": "Autosaves to keep", "kind": "int", "default": "5", "min": 1 },
+        "autosave_only_on_server": { "kind": "switch", "default": "true" },
+        "non_blocking_saving": { "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "max_upload_in_kilobytes_per_second": { "name": "Maximum upload speed", "kind": "int", "default": "0", "help": "In kilobytes per second. 0 means no limit.", "min": 0 },
+        "max_upload_slots": { "name": "Maximum simultaneous uploads", "kind": "int", "default": "5", "help": "0 means no limit.", "min": 0 },
+        "minimum_latency_in_ticks": { "kind": "int", "default": "0", "min": 0 },
+        "max_heartbeats_per_second": { "kind": "int", "default": "60", "min": 6, "max": 240 }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Friends only",
+      "about": "Hidden from the server list, with verified accounts. Set a password as well.",
+      "values": {
+        "visibility.public": "false", "require_user_verification": "true"
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "project-zomboid",
+  "game": "Project Zomboid",
+  "name": "Server settings",
+  "about": "Zombie, loot and time settings are in the file ending in SandboxVars.lua. It's a script, so you can only change it in the text editor.",
+  "paths": [
+    "Zomboid/Server/*.ini",
+    ".cache/Server/*.ini"
+  ],
+  "format": "ini",
+  "marks": [
+    "PauseEmpty",
+    "PublicName"
+  ],
+  "sources": [
+    "https://pzwiki.net/wiki/Server_settings"
+  ],
+  "groups": [
+    {
+      "name": "In the server list",
+      "fields": {
+        "PublicName": { "name": "Server name", "kind": "text", "default": "My PZ Server" },
+        "PublicDescription": { "name": "Description", "kind": "text", "default": "" },
+        "Public": { "name": "Show in the server list", "kind": "switch", "default": "false", "help": "Servers using Steam are always visible in Steam's server browser." },
+        "ServerWelcomeMessage": { "name": "Welcome message", "kind": "text", "help": "<LINE> starts a new line, and <RGB:1,0,0> makes the text red." }
+      }
+    },
+    {
+      "name": "Who can join",
+      "fields": {
+        "MaxPlayers": { "name": "Player limit", "kind": "int", "default": "32", "help": "With more than 32, the map may not load properly.", "min": 1, "max": 100 },
+        "Open": { "name": "Anyone can join without an account", "kind": "switch", "default": "true", "help": "When this is off, admins have to add each player." },
+        "Password": { "name": "Join password", "kind": "secret", "default": "", "help": "Leave it empty to let anyone join." },
+        "MaxAccountsPerUser": { "name": "Account limit per Steam user", "kind": "int", "default": "0", "min": 0 },
+        "AllowCoop": { "name": "Allow split-screen", "kind": "switch", "default": "true" },
+        "PingLimit": { "name": "Kick players with a slow connection", "kind": "int", "default": "0", "help": "0 turns it off.", "min": 0, "unit": "ms" },
+        "DropOffWhiteListAfterDeath": { "name": "Delete accounts after death", "kind": "switch", "default": "false" },
+        "SteamVAC": { "name": "Steam cheat protection (VAC)", "kind": "switch", "default": "true" },
+        "DoLuaChecksum": { "name": "Kick players with modified game files", "kind": "switch", "default": "true" }
+      }
+    },
+    {
+      "name": "Gameplay",
+      "fields": {
+        "PVP": { "name": "Players can hurt each other (PvP)", "kind": "switch", "default": "true" },
+        "SafetySystem": { "name": "Players choose whether to take part in PvP", "kind": "switch", "default": "true", "help": "At least one of the two players must have PvP turned on." },
+        "ShowSafety": { "name": "Show who has PvP turned on", "kind": "switch", "default": "true" },
+        "PauseEmpty": { "name": "Pause when the server is empty", "kind": "switch", "default": "true" },
+        "GlobalChat": { "name": "Global chat", "kind": "switch", "default": "true" },
+        "VoiceEnable": { "name": "Voice chat", "kind": "switch", "default": "true" },
+        "DisplayUserName": { "name": "Show names above players", "kind": "switch", "default": "true" },
+        "SleepAllowed": { "name": "Allow sleeping", "kind": "switch", "default": "false" },
+        "SleepNeeded": { "name": "Players need sleep", "kind": "switch", "default": "false" },
+        "NoFire": { "name": "Disable fire, except campfires", "kind": "switch", "default": "false" },
+        "AnnounceDeath": { "kind": "switch", "default": "false" },
+        "PlayerRespawnWithSelf": { "name": "Respawn where you died", "kind": "switch", "default": "false" },
+        "SpawnItems": { "name": "Items for new players", "kind": "text", "default": "", "help": "Separated by commas." },
+        "AllowDestructionBySledgehammer": { "name": "Sledgehammers can destroy buildings", "kind": "switch", "default": "true" },
+        "FastForwardMultiplier": { "kind": "number", "default": "40.0", "min": 1 }
+      }
+    },
+    {
+      "name": "Safehouses and factions",
+      "fields": {
+        "SafehouseAllowNonResidential": { "name": "Allow safehouses in any building", "kind": "switch", "default": "false", "help": "Not just in homes." },
+        "SafeHouseRemovalTime": { "name": "Lose a safehouse after being away for", "kind": "int", "default": "144", "help": "In real-time hours.", "min": 0 },
+        "SledgehammerOnlyInSafehouse": { "name": "Sledgehammers only work in your own safehouse", "kind": "switch", "default": "false" },
+        "SafehousePreventsLootRespawn": { "name": "No loot respawn in safehouses", "kind": "switch", "default": "true" },
+        "Faction": { "name": "Factions", "kind": "switch", "default": "true" },
+        "FactionDaySurvivedToCreate": { "name": "Days survived before creating a faction", "kind": "int", "default": "0", "min": 0 },
+        "FactionPlayersRequiredForTag": { "name": "Members required for a tag", "kind": "int", "default": "1", "min": 1 }
+      }
+    },
+    {
+      "name": "Mods and map",
+      "fields": {
+        "Mods": { "name": "Mods", "kind": "text", "default": "", "help": "Mod IDs, not Workshop IDs." },
+        "WorkshopItems": { "name": "Workshop IDs", "kind": "text", "default": "", "help": "Separated by semicolons." },
+        "Map": { "name": "Map", "kind": "text", "default": "Muldraugh, KY" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "DefaultPort": { "name": "Port", "kind": "int", "default": "16261", "help": "The panel assigns this port to your server.", "min": 0, "max": 65535 },
+        "UDPPort": { "name": "Second port", "kind": "int", "default": "16262", "min": 0, "max": 65535 },
+        "RCONPort": { "name": "Remote console port", "kind": "int", "default": "27015", "min": 0, "max": 65535 },
+        "RCONPassword": { "name": "Remote console password", "kind": "secret", "default": "", "help": "Anyone who has it controls the whole server, so make it long." },
+        "UPnP": { "name": "Open the router port automatically (UPnP)", "kind": "switch", "default": "true", "help": "Not needed on a hosted server." }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Peaceful with friends",
+      "about": "Players can't hurt each other, and they need an account from you.",
+      "values": {
+        "PVP": "false", "Open": "false", "PauseEmpty": "true"
+      }
+    },
+    {
+      "name": "Everyone for themselves",
+      "about": "PvP is always on.",
+      "values": {
+        "PVP": "true", "SafetySystem": "false", "ShowSafety": "false"
+      }
+    }
+  ]
+}

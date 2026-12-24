@@ -1,0 +1,165 @@
+/* Your classes start with conff so they never touch the panel's. The colours are the panel's, so every theme fits. */
+
+/* The panel's quiet colour is hard to read on its cards. A part of the text colour in it reaches 4.5 to 1 in dark and in light. */
+.conff-page, .conff-dialog, .conff-foot, .conff-owner, .conff-said { --conff-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground)); }
+
+.conff-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.conff-page > * { min-inline-size: 0; }
+.conff-files > ul { display: none; }
+.conff-main { display: grid; gap: 1.25rem; min-inline-size: 0; }
+.conff-form, .conff-hit { display: grid; gap: 1.25rem; min-inline-size: 0; animation: conff-rise 180ms ease-out; }
+@media (min-width: 64rem) {
+    .conff-page { grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; }
+    .conff-pick { display: none; }
+    .conff-files { position: sticky; inset-block-start: 1rem; max-block-size: calc(100vh - 2rem); overflow-y: auto; }
+    .conff-files > ul { display: grid; gap: .125rem; }
+}
+.conff-game { display: block; margin-block: .75rem .25rem; padding-inline: .75rem; font-size: .8125rem; color: var(--conff-quiet); }
+.conff-files li:first-child .conff-game { margin-block-start: 0; }
+.conff-files li > button { display: grid; gap: .125rem; inline-size: 100%; min-block-size: 2.5rem; padding: .5rem .75rem; border: 1px solid transparent; border-radius: .5rem; font-size: .875rem; text-align: start; color: var(--foreground); cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.conff-files li > button:hover { border-color: var(--border); }
+.conff-files li > button:active { transform: scale(.98); }
+.conff-files li > button[aria-current] { border-color: var(--primary); }
+.conff-path { overflow: hidden; font-family: var(--font-mono, monospace); font-size: .75rem; color: var(--conff-quiet); text-overflow: ellipsis; white-space: nowrap; }
+.conff-path:dir(ltr) { text-align: start; }
+[dir='rtl'] .conff-path { text-align: right; }
+.conff-dot { display: inline-block; inline-size: .5rem; block-size: .5rem; margin-inline-start: .5rem; border-radius: .25rem; background: var(--primary); }
+
+.conff-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.conff-search { flex: 1 1 14rem; inline-size: auto; }
+.conff-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.conff-buttons > button { min-block-size: 2.5rem; }
+.conff-link, .conff-source { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--muted-foreground); text-underline-offset: 3px; cursor: pointer; transition: text-decoration-color 150ms ease-out, transform 150ms ease-out; }
+.conff-link { display: inline-flex; align-items: center; min-block-size: 2.5rem; font-size: .875rem; text-align: start; overflow-wrap: anywhere; }
+.conff-source { display: inline-flex; align-items: center; }
+@media (pointer: coarse), (max-width: 47.99rem) { .conff-source { min-block-size: 2.5rem; min-inline-size: 2.5rem; } }
+.conff-link:hover, .conff-source:hover { text-decoration-color: currentColor; }
+.conff-link:active { transform: scale(.98); }
+.conff-link:disabled { opacity: .5; cursor: default; }
+.conff-page :is(button, a):focus-visible, .conff-dialog :is(button, summary):focus-visible, .conff-owner button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.conff-page button, .conff-dialog button, .conff-owner button, .conff-foot button { text-transform: none; letter-spacing: normal; }
+
+.conff-title { font-size: 1.125rem; font-weight: 600; color: var(--foreground); }
+.conff-sub { font-size: 1rem; font-weight: 600; color: var(--foreground); }
+.conff-help { font-size: .8125rem; line-height: 1.5; color: var(--conff-quiet); overflow-wrap: anywhere; }
+.conff-about { max-inline-size: 65ch; font-size: .875rem; line-height: 1.55; color: var(--conff-quiet); }
+.conff-held { color: var(--foreground); }
+.conff-wrong { font-size: .8125rem; color: color-mix(in oklab, var(--destructive) 55%, var(--foreground)); }
+.conff-time { font-variant-numeric: tabular-nums; }
+
+.conff-group { display: grid; gap: .625rem; min-inline-size: 0; }
+.conff-fields, .conff-list { min-inline-size: 0; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); }
+.conff-fields > li + li, .conff-list > li + li { border-block-start: 1px solid var(--border); }
+.conff-field { position: relative; display: grid; gap: .625rem 2rem; padding: .875rem 1rem; }
+.conff-iconcard { border: 1px solid var(--border); border-radius: .625rem; background: var(--card); }
+/* Changed: an edge in the accent colour where the line begins. */
+.conff-field::before { content: ''; position: absolute; inset-block: .5rem; inset-inline-start: 0; inline-size: 3px; border-radius: 2px; background: var(--primary); opacity: 0; transform: scaleY(.4); transition: opacity 150ms ease-out, transform 150ms ease-out; }
+.conff-field[data-changed]::before { opacity: 1; transform: none; }
+.conff-field, .conff-control, .conff-motd, .conff-what, .conff-group, .conff-form, .conff-hit, .conff-main { grid-template-columns: minmax(0, 1fr); }
+.conff-what { display: grid; align-content: start; gap: .1875rem; min-inline-size: 0; }
+.conff-name { display: block; font-size: .875rem; font-weight: 500; color: var(--foreground); overflow-wrap: anywhere; }
+.conff-key { font-family: var(--font-mono, monospace); font-size: .75rem; color: var(--conff-quiet); overflow-wrap: anywhere; }
+[dir='rtl'] .conff-key { text-align: right; }
+.conff-control { display: grid; align-content: start; justify-items: start; gap: .25rem; min-inline-size: 0; }
+.conff-control > :is(input, textarea, .conff-input, .conff-motd), .conff-control:not(.conff-icon) > div:not(.conff-after, .conff-absent) { inline-size: 100%; }
+@media (min-width: 48rem) { .conff-field:not([data-wide]) { grid-template-columns: minmax(0, 1fr) 19rem; } }
+.conff-input { display: flex; align-items: center; gap: .625rem; }
+.conff-input > input { flex: 1; min-inline-size: 0; font-variant-numeric: tabular-nums; }
+.conff-unit { font-size: .8125rem; color: var(--conff-quiet); }
+/* Edge draws an eye of its own beside the panel's. */
+.conff-control input::-ms-reveal { display: none; }
+.conff-secret { inline-size: 100%; font-family: var(--font-mono, monospace); font-size: .8125rem; color: var(--foreground); overflow-wrap: anywhere; white-space: pre-wrap; user-select: all; animation: conff-pop 160ms ease-out; }
+.conff-after { display: flex; flex-wrap: wrap; gap: 0 1.25rem; animation: conff-pop 160ms ease-out; }
+.conff-after .conff-link { min-block-size: 2rem; font-size: .8125rem; }
+.conff-absent { display: flex; align-items: center; gap: 1rem; min-block-size: 2.5rem; font-size: .875rem; color: var(--conff-quiet); }
+.conff-absent-too { display: flex; align-items: center; gap: .75rem; min-block-size: 2.5rem; font-size: .875rem; cursor: pointer; }
+@media (pointer: coarse), (max-width: 47.99rem) { .conff-after .conff-link { min-block-size: 2.5rem; min-inline-size: 2.5rem; } }
+
+.conff-motd { display: grid; gap: .625rem; }
+.conff-motd textarea { font-family: var(--font-mono, monospace); }
+.conff-codes { display: flex; flex-wrap: wrap; gap: .125rem; margin-inline: -.5rem; }
+.conff-break { flex-basis: 100%; }
+.conff-colour { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: .5rem; cursor: pointer; transition: transform 140ms ease-out; }
+.conff-colour span { inline-size: 1.5rem; block-size: 1.5rem; border-radius: .375rem; box-shadow: inset 0 0 0 1px var(--border); }
+.conff-colour:hover { transform: scale(1.1); }
+.conff-colour:active, .conff-style:active { transform: scale(.94); }
+.conff-style { min-inline-size: 2.5rem; min-block-size: 2.5rem; padding-inline: .625rem; border-radius: .5rem; font-size: .8125rem; color: var(--conff-quiet); cursor: pointer; transition: color 140ms ease-out, transform 140ms ease-out; }
+.conff-style:hover { color: var(--foreground); }
+.conff-style[data-style='l'] { font-weight: 700; }
+.conff-style[data-style='o'] { font-style: italic; }
+.conff-style[data-style='n'] { text-decoration: underline; }
+.conff-style[data-style='m'] { text-decoration: line-through; }
+/* The list of the game is dark in every theme, and its letters are drawn for that. */
+.conff-preview { display: flex; align-items: center; gap: .75rem; max-inline-size: 38rem; min-block-size: 5.5rem; padding: .75rem; border-radius: .5rem; background: #1b1b1b; font-size: .9375rem; line-height: 1.5; }
+.conff-preview img, .conff-icon img { inline-size: 4rem; block-size: 4rem; border-radius: .375rem; image-rendering: pixelated; }
+.conff-preview > div { min-inline-size: 0; overflow-x: auto; }
+.conff-preview p { white-space: pre; }
+.conff-noicon { flex: none; inline-size: 4rem; block-size: 4rem; border: 1px dashed var(--muted-foreground); border-radius: .375rem; }
+.conff-control.conff-icon { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.conff-icon > .conff-buttons { flex: 1; min-inline-size: 0; }
+.conff-icon img { animation: conff-pop 180ms ease-out; }
+
+.conff-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem 1rem; border: 1px solid var(--primary); border-radius: .625rem; font-size: .875rem; animation: conff-rise 180ms ease-out; }
+.conff-note p { flex: 1 1 16rem; }
+.conff-none { display: grid; justify-items: start; gap: .75rem; max-inline-size: 42rem; }
+.conff-bar { position: sticky; inset-block-end: .75rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .625rem 1rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); box-shadow: 0 8px 24px rgb(0 0 0 / .25); animation: conff-rise 180ms ease-out; }
+.conff-moved { flex-basis: 100%; font-size: .875rem; }
+.conff-count { font-size: .875rem; font-variant-numeric: tabular-nums; }
+
+.conff-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+.conff-dialog, .conff-foot { text-align: start; }
+.conff-heading, .conff-said { display: block; text-align: start; }
+.conff-said { color: var(--conff-quiet); }
+/* The panel's heading is only as wide as its text, so right to left it would end in the middle. */
+.conff-heading[dir='rtl'], .conff-said[dir='rtl'] { min-inline-size: min(29rem, 100vw - 9rem); }
+.conff-dialog, .conff-dialog section, .conff-swap { grid-template-columns: minmax(0, 1fr); }
+.conff-dialog { display: grid; gap: 1rem; min-inline-size: 0; }
+.conff-dialog > *, .conff-dialog section { min-inline-size: 0; }
+.conff-dialog section { display: grid; gap: .75rem; }
+.conff-rows { max-block-size: min(45vh, 24rem); overflow-y: auto; border: 1px solid var(--border); border-radius: .5rem; font-size: .875rem; }
+.conff-rows li { display: grid; gap: .125rem 1rem; padding: .625rem .75rem; }
+.conff-rows li + li { border-block-start: 1px solid var(--border); }
+.conff-row-name { font-weight: 500; color: var(--foreground); overflow-wrap: anywhere; }
+.conff-was, .conff-will { min-inline-size: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.conff-was { color: var(--conff-quiet); text-decoration: line-through; }
+.conff-was[data-fresh] { text-decoration: none; }
+.conff-will { color: var(--foreground); }
+@media (min-width: 40rem) { .conff-rows li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); } }
+.conff-details summary { display: list-item; min-block-size: 2.5rem; padding-block: .625rem; font-size: .875rem; cursor: pointer; }
+.conff-lines { max-block-size: min(40vh, 20rem); overflow: auto; border: 1px solid var(--border); border-radius: .5rem; font-family: var(--font-mono, monospace); font-size: .8125rem; line-height: 1.6; text-align: left; }
+.conff-part { display: grid; grid-template-columns: 3.25rem max-content; }
+.conff-part + .conff-part { border-block-start: 1px solid var(--border); }
+.conff-number { padding-inline-end: .75rem; text-align: right; color: var(--conff-quiet); font-variant-numeric: tabular-nums; }
+.conff-lines del, .conff-lines ins { display: block; padding-inline: .5rem; white-space: pre; text-decoration: none; border-inline-start: 2px solid transparent; }
+.conff-lines del { color: var(--conff-quiet); border-color: var(--destructive); text-decoration: line-through; }
+.conff-lines ins { border-color: var(--primary); }
+.conff-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.conff-versions { max-block-size: min(55vh, 28rem); overflow-y: auto; border: 1px solid var(--border); border-radius: .5rem; }
+.conff-versions li + li { border-block-start: 1px solid var(--border); }
+.conff-versions button { display: grid; gap: .125rem; inline-size: 100%; padding: .75rem; font-size: .875rem; text-align: start; cursor: pointer; transition: transform 140ms ease-out; }
+.conff-versions button:hover .conff-row-name { text-decoration: underline; text-underline-offset: 3px; }
+.conff-versions button:active { transform: scale(.99); }
+.conff-versions button:focus-visible { outline-offset: -2px; }
+.conff-sets { display: grid; gap: .5rem; }
+.conff-sets button { display: grid; gap: .125rem; padding: .75rem; border: 1px solid var(--border); border-radius: .5rem; font-size: .875rem; text-align: start; cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.conff-sets button:hover { border-color: var(--muted-foreground); }
+.conff-sets button:active { transform: scale(.99); }
+.conff-sets button[aria-checked='true'] { border-color: var(--primary); }
+.conff-swap { display: grid; gap: .5rem; animation: conff-pop 160ms ease-out; }
+
+.conff-owner { display: grid; gap: 2.5rem; }
+.conff-owner section { display: grid; gap: 1rem; min-inline-size: 0; }
+.conff-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.conff-head > div { flex: 1 1 18rem; max-inline-size: 65ch; }
+.conff-list > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding: .75rem 1rem; }
+.conff-list > li > div:first-child { display: grid; gap: .125rem; flex: 1 1 14rem; min-inline-size: 0; }
+.conff-blank { font-size: .875rem; color: var(--conff-quiet); }
+.conff-faults ul { display: grid; gap: .25rem; margin-block-start: .5rem; }
+.conff-faults code { overflow-wrap: anywhere; }
+
+@keyframes conff-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes conff-pop { from { opacity: .3; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+    .conff-form, .conff-hit, .conff-after, .conff-secret, .conff-icon img, .conff-note, .conff-bar, .conff-swap, .conff-link, .conff-source, .conff-colour, .conff-style, .conff-field::before, .conff-files li > button, .conff-versions button, .conff-sets button { animation: none; transition: none; }
+}

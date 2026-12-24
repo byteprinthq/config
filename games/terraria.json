@@ -1,0 +1,66 @@
+{
+  "id": "terraria",
+  "game": "Terraria",
+  "name": "Server settings",
+  "paths": [
+    "serverconfig.txt"
+  ],
+  "format": "ini",
+  "sources": [
+    "https://terraria.wiki.gg/wiki/Server",
+    "https://github.com/tModLoader/tModLoader/blob/stable/patches/tModLoader/Terraria/release_extras/serverconfig.txt"
+  ],
+  "groups": [
+    {
+      "name": "Server",
+      "fields": {
+        "maxplayers": { "name": "Player limit", "kind": "int", "min": 1, "max": 255 },
+        "password": { "name": "Join password", "kind": "secret", "help": "Leave it empty to let anyone join." },
+        "motd": { "name": "Welcome message", "kind": "text" },
+        "language": { "name": "Server language", "kind": "choice", "choices": { "en-US": "English", "de-DE": "Deutsch", "it-IT": "Italiano", "fr-FR": "Français", "es-ES": "Español", "ru-RU": "Русский", "zh-Hans": "中文", "pt-BR": "Português", "pl-PL": "Polski" } },
+        "secure": { "name": "Extra cheat protection", "kind": "switch", "on": "1", "off": "0" },
+        "banlist": { "name": "Ban list file", "kind": "text", "default": "banlist.txt" }
+      }
+    },
+    {
+      "name": "World",
+      "fields": {
+        "world": { "name": "World file", "kind": "text" },
+        "worldname": { "name": "New world name", "kind": "text" },
+        "autocreate": { "name": "Create a world if none exists", "kind": "choice", "choices": { "1": "Small", "2": "Medium", "3": "Large" } },
+        "difficulty": { "name": "New world difficulty", "kind": "choice", "choices": { "0": "Normal", "1": "Expert", "2": "Master", "3": "Journey" } },
+        "seed": { "name": "Seed", "kind": "text", "help": "Only used when a new world is created. Leave it empty for a random seed." },
+        "worldpath": { "name": "Worlds folder", "kind": "text" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "port": { "name": "Port", "kind": "int", "default": "7777", "help": "The panel assigns this port to your server.", "min": 1, "max": 65535 },
+        "upnp": { "name": "Open the router port automatically (UPnP)", "kind": "switch", "help": "Not needed on a hosted server.", "on": "1", "off": "0" },
+        "npcstream": { "name": "Enemy movement smoothing", "kind": "int", "help": "Smaller numbers are smoother but send more data. 0 turns it off.", "min": 0 },
+        "priority": { "name": "Process priority", "kind": "choice", "choices": { "0": "Realtime", "1": "High", "2": "Above normal", "3": "Normal", "4": "Below normal", "5": "Idle" } }
+      }
+    },
+    {
+      "name": "Journey mode powers",
+      "fields": {
+        "journeypermission_time_setfrozen": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_time_setdawn": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_time_setnoon": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_time_setdusk": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_time_setmidnight": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_godmode": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_wind_setstrength": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_rain_setstrength": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_time_setspeed": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_rain_setfrozen": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_wind_setfrozen": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_increaseplacementrange": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_setdifficulty": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_biomespread_setfrozen": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } },
+        "journeypermission_setspawnrate": { "kind": "choice", "choices": { "0": "No one", "1": "Only the host", "2": "Everyone" } }
+      }
+    }
+  ]
+}

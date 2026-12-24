@@ -1,0 +1,27 @@
+{
+  "id": "garrys-mod",
+  "game": "Garry's Mod",
+  "name": "Server settings",
+  "about": "The file may be empty at first. Add the settings you want to change.",
+  "paths": [
+    "garrysmod/cfg/server.cfg"
+  ],
+  "format": "cfg",
+  "sources": [
+    "https://wiki.facepunch.com/gmod/Downloading_a_Dedicated_Server"
+  ],
+  "groups": [
+    {
+      "name": "Server",
+      "fields": {
+        "hostname": { "name": "Server name", "kind": "text" },
+        "sv_password": { "name": "Join password", "kind": "secret", "help": "Leave it empty to let anyone join." },
+        "rcon_password": { "name": "Remote console password", "kind": "secret", "help": "Anyone who has it controls the whole server, so make it long." },
+        "sv_location": { "name": "Flag in the server list", "kind": "text", "help": "A two-letter country code, for example gb, or eu.", "pattern": "^[a-z]{0,5}$" },
+        "hide_server": { "name": "Hide the server from the server list", "kind": "switch", "on": "1", "off": "0" },
+        "sv_setsteamaccount": { "name": "Game server login token (GSLT)", "kind": "secret", "help": "From Steam. Without it, the server ranks lower in the list." }
+      }
+    }
+  ],
+  "begin": true
+}

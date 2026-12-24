@@ -1,0 +1,139 @@
+{
+  "id": "palworld",
+  "game": "Palworld",
+  "name": "World settings",
+  "paths": [
+    "Pal/Saved/Config/LinuxServer/PalWorldSettings.ini",
+    "Pal/Saved/Config/WindowsServer/PalWorldSettings.ini"
+  ],
+  "format": "ini",
+  "tuple": "OptionSettings",
+  "template": "DefaultPalWorldSettings.ini",
+  "sources": [
+    "https://docs.palworldgame.com/settings-and-operation/configuration"
+  ],
+  "groups": [
+    {
+      "name": "Server",
+      "fields": {
+        "ServerName": { "name": "Server name", "kind": "text" },
+        "ServerDescription": { "name": "Description", "kind": "text" },
+        "ServerPassword": { "name": "Join password", "kind": "secret", "help": "Leave it empty to let anyone join." },
+        "AdminPassword": { "name": "Admin password", "kind": "secret" },
+        "ServerPlayerMaxNum": { "name": "Player limit", "kind": "int", "min": 1 },
+        "CrossplayPlatforms": { "name": "Crossplay platforms", "kind": "list", "default": [ "Steam", "Xbox", "PS5", "Mac" ] },
+        "bAllowClientMod": { "name": "Allow players with mods", "kind": "switch" },
+        "bIsShowJoinLeftMessage": { "name": "Announce when players join or leave", "kind": "switch" },
+        "bShowPlayerList": { "name": "Player list in the menu", "kind": "switch" },
+        "ChatPostLimitPerMinute": { "name": "Chat message limit per minute", "kind": "int", "min": 0 },
+        "bEnableVoiceChat": { "name": "Voice chat", "kind": "switch" },
+        "bIsUseBackupSaveData": { "name": "In-game backups", "kind": "switch", "help": "This puts more load on the disk." }
+      }
+    },
+    {
+      "name": "Rules",
+      "fields": {
+        "DeathPenalty": { "name": "Dropped on death", "kind": "choice", "choices": { "None": "Nothing", "Item": "Items, but not equipment", "ItemAndEquipment": "All items", "All": "All items and the Pals in the party" } },
+        "bPalLost": { "name": "Pals die permanently", "kind": "switch" },
+        "bHardcore": { "name": "Hardcore", "kind": "switch", "help": "Players who die can't come back." },
+        "bCharacterRecreateInHardcore": { "name": "Create a new character after dying in hardcore", "kind": "switch" },
+        "bIsPvP": { "name": "Players can hurt each other (PvP)", "kind": "switch" },
+        "bEnableInvaderEnemy": { "name": "Base raids", "kind": "switch" },
+        "bEnableFastTravel": { "name": "Fast travel", "kind": "switch" },
+        "bEnableFastTravelOnlyBaseCamp": { "name": "Fast travel only between bases", "kind": "switch" },
+        "bIsStartLocationSelectByMap": { "name": "Players choose their starting point", "kind": "switch" },
+        "bExistPlayerAfterLogout": { "name": "Players stay in the world after logging out", "kind": "switch" },
+        "BlockRespawnTime": { "name": "Respawn delay", "kind": "number", "min": 0, "unit": "seconds" },
+        "RandomizerType": { "name": "Random Pal locations", "kind": "choice", "choices": { "None": "Normal", "Region": "Shuffled within each region", "All": "Shuffled everywhere" } },
+        "RandomizerSeed": { "name": "Shuffle seed", "kind": "text" }
+      }
+    },
+    {
+      "name": "Progression speed",
+      "fields": {
+        "ExpRate": { "name": "Experience", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalCaptureRate": { "name": "Capture rate", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalSpawnNumRate": { "name": "Pal spawn rate", "kind": "number", "help": "More Pals mean more work for the server.", "min": 0 },
+        "CollectionDropRate": { "name": "Harvest amount", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "CollectionObjectHpRate": { "name": "Resource durability", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "EnemyDropItemRate": { "name": "Loot from defeated enemies", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalEggDefaultHatchingTime": { "name": "Huge egg hatching time", "kind": "number", "help": "In hours. Other eggs take time to hatch as well.", "min": 0 },
+        "DayTimeSpeedRate": { "name": "Daytime speed", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "NightTimeSpeedRate": { "name": "Nighttime speed", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "ItemWeightRate": { "name": "Item weight", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "ItemCorruptionMultiplier": { "name": "Item spoilage speed", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "SupplyDropSpan": { "name": "Supply drop interval", "kind": "int", "min": 0, "unit": "minutes" },
+        "FishingDifficultyRate": { "name": "Fishing difficulty", "kind": "number", "min": 0.1, "max": 1 }
+      }
+    },
+    {
+      "name": "Combat and survival",
+      "fields": {
+        "PlayerDamageRateAttack": { "name": "Damage dealt by players", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PlayerDamageRateDefense": { "name": "Damage taken by players", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalDamageRateAttack": { "name": "Damage dealt by Pals", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalDamageRateDefense": { "name": "Damage taken by Pals", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PlayerStomachDecreaceRate": { "name": "Player hunger rate", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PlayerStaminaDecreaceRate": { "name": "Player stamina use", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PlayerAutoHPRegeneRate": { "name": "Player health regeneration", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PlayerAutoHpRegeneRateInSleep": { "name": "Health regeneration while sleeping", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalStomachDecreaceRate": { "name": "Pal hunger rate", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalStaminaDecreaceRate": { "name": "Pal stamina use", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalAutoHPRegeneRate": { "name": "Pal health regeneration", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "PalAutoHpRegeneRateInSleep": { "name": "Pal health regeneration while sleeping", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "EquipmentDurabilityDamageRate": { "name": "Equipment wear", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "BuildObjectDamageRate": { "name": "Damage to structures", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 },
+        "BuildObjectDeteriorationDamageRate": { "name": "Structure decay speed", "kind": "number", "help": "0.5 means half, 2 means double.", "min": 0 }
+      }
+    },
+    {
+      "name": "Bases and guilds",
+      "fields": {
+        "BaseCampMaxNum": { "name": "Base limit for the server", "kind": "int", "min": 0 },
+        "BaseCampMaxNumInGuild": { "name": "Base limit per guild", "kind": "int", "default": "4", "help": "More Pals mean more work for the server.", "min": 1, "max": 10 },
+        "BaseCampWorkerMaxNum": { "name": "Pal limit per base", "kind": "int", "help": "More Pals mean more work for the server.", "min": 1, "max": 50 },
+        "GuildPlayerMaxNum": { "name": "Player limit per guild", "kind": "int", "min": 1 },
+        "MaxBuildingLimitNum": { "name": "Structure limit per player", "kind": "int", "help": "0 means no limit.", "min": 0 },
+        "bBuildAreaLimit": { "name": "No building near fast travel points and similar places", "kind": "switch" },
+        "bAutoResetGuildNoOnlinePlayers": { "name": "Remove inactive guilds", "kind": "switch", "help": "Their structures and the Pals in their bases are deleted." },
+        "AutoResetGuildTimeNoOnlinePlayers": { "kind": "number" }
+      }
+    },
+    {
+      "name": "Network",
+      "fields": {
+        "PublicPort": { "name": "Public port", "kind": "int", "help": "Only shown in the server list. It doesn't change the port the server uses.", "min": 1, "max": 65535 },
+        "PublicIP": { "name": "Public address", "kind": "text", "help": "Only shown in the server list." },
+        "RCONEnabled": { "name": "Remote console (RCON)", "kind": "switch", "help": "Lets programs send commands. The connection isn't encrypted." },
+        "RCONPort": { "name": "Remote console port", "kind": "int", "min": 1, "max": 65535 },
+        "RESTAPIEnabled": { "name": "REST API", "kind": "switch" },
+        "RESTAPIPort": { "name": "REST API port", "kind": "int", "min": 1, "max": 65535 },
+        "LogFormatType": { "name": "Log format", "kind": "choice", "choices": { "Text": "Text", "Json": "JSON" } },
+        "ServerReplicatePawnCullDistance": { "name": "Pal view distance", "kind": "number", "help": "In centimeters.", "min": 5000, "max": 15000 }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Relaxed with friends",
+      "about": "Players lose nothing on death and progress faster.",
+      "values": {
+        "DeathPenalty": "None", "bIsPvP": "false", "bHardcore": "false", "ExpRate": "2", "PalCaptureRate": "1.5", "CollectionDropRate": "2"
+      }
+    },
+    {
+      "name": "Hard survival",
+      "about": "Players lose everything on death and take more damage.",
+      "values": {
+        "DeathPenalty": "All", "PlayerDamageRateDefense": "1.5", "PlayerStomachDecreaceRate": "1.5", "ExpRate": "0.7"
+      }
+    },
+    {
+      "name": "Optimized for a small machine",
+      "about": "Fewer Pals and smaller bases.",
+      "values": {
+        "PalSpawnNumRate": "0.7", "BaseCampWorkerMaxNum": "12", "BaseCampMaxNumInGuild": "3"
+      }
+    }
+  ]
+}

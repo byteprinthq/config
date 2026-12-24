@@ -1,0 +1,125 @@
+{
+  "id": "paper-world",
+  "game": "Paper",
+  "name": "All worlds",
+  "about": "A world can have its own paper-world.yml in its folder. Settings there take priority.",
+  "paths": [
+    "config/paper-world-defaults.yml"
+  ],
+  "format": "yaml",
+  "sources": [
+    "https://docs.papermc.io/paper/reference/world-configuration"
+  ],
+  "groups": [
+    {
+      "name": "Anti-cheat",
+      "fields": {
+        "anticheat.anti-xray.enabled": { "name": "Hide ores from cheaters", "kind": "switch", "default": "false", "help": "Players using X-ray see fake blocks." },
+        "anticheat.anti-xray.engine-mode": { "name": "Hiding method", "kind": "choice", "default": "1", "choices": { "1": "Ores look like stone", "2": "Many fake ores" } },
+        "anticheat.anti-xray.max-block-height": { "name": "Hide ores up to this height", "kind": "int", "default": "64", "help": "Rounded to steps of 16.", "unit": "blocks" },
+        "anticheat.anti-xray.update-radius": { "name": "Radius of real blocks around a changed block", "kind": "int", "default": "2", "min": 0, "max": 2, "unit": "blocks" },
+        "anticheat.anti-xray.use-permission": { "name": "Allow bypass with a permission", "kind": "switch", "default": "false", "help": "The permission is paper.antixray.bypass." },
+        "anticheat.anti-xray.lava-obscures": { "kind": "switch", "default": "false" },
+        "anticheat.anti-xray.hidden-blocks": { "kind": "list" },
+        "anticheat.anti-xray.replacement-blocks": { "kind": "list" }
+      }
+    },
+    {
+      "name": "Creatures",
+      "fields": {
+        "entities.spawning.all-chunks-are-slime-chunks": { "name": "Slimes can spawn in every chunk", "kind": "switch", "default": "false" },
+        "entities.behavior.pillager-patrols.disable": { "name": "Disable pillager patrols", "kind": "switch", "default": "false" },
+        "entities.behavior.pillager-patrols.spawn-chance": { "kind": "number", "default": "0.2" },
+        "entities.behavior.player-insomnia-start-ticks": { "name": "Time without sleep before phantoms spawn", "kind": "int", "default": "72000", "help": "-1 keeps phantoms away.", "unit": "ticks" },
+        "entities.behavior.zombies-target-turtle-eggs": { "name": "Zombies target turtle eggs", "kind": "switch", "default": "true", "help": "Turning this off saves the server a little work." },
+        "entities.behavior.disable-chest-cat-detection": { "name": "Chests open even with a cat on top", "kind": "switch", "default": "false" },
+        "entities.behavior.disable-creeper-lingering-effect": { "kind": "switch", "default": "false" },
+        "entities.behavior.disable-player-crits": { "name": "Disable critical hits between players", "kind": "switch", "default": "false" },
+        "entities.behavior.zombie-villager-infection-chance": { "kind": "number", "default": "default", "words": [ "default" ] },
+        "entities.behavior.spawner-nerfed-mobs-should-jump": { "kind": "switch", "default": "false" },
+        "entities.behavior.ender-dragons-death-always-places-dragon-egg": { "name": "Every dragon drops an egg", "kind": "switch", "default": "false" },
+        "entities.armor-stands.tick": { "name": "Update armor stands", "kind": "switch", "default": "true", "help": "Turning this off is faster if there are very many of them." },
+        "entities.armor-stands.do-collision-entity-lookups": { "kind": "switch", "default": "true" },
+        "entities.markers.tick": { "kind": "switch", "default": "true" },
+        "collisions.max-entity-collisions": { "name": "Maximum collisions per creature", "kind": "int", "default": "8", "min": 0 },
+        "collisions.only-players-collide": { "name": "Only players push others", "kind": "switch", "default": "false" },
+        "collisions.allow-vehicle-collisions": { "kind": "switch", "default": "true" },
+        "entities.spawning.wandering-trader.spawn-chance-min": { "kind": "int", "default": "25" },
+        "entities.spawning.wandering-trader.spawn-chance-max": { "kind": "int", "default": "75" }
+      }
+    },
+    {
+      "name": "Items",
+      "fields": {
+        "entities.spawning.alt-item-despawn-rate.enabled": { "name": "Custom despawn times per item", "kind": "switch", "default": "false", "help": "The times are listed below, one line per item." },
+        "entities.spawning.creative-arrow-despawn-rate": { "kind": "int", "default": "default", "words": [ "default" ], "unit": "ticks" },
+        "hopper.cooldown-when-full": { "name": "Pause full hoppers briefly", "kind": "switch", "default": "true" },
+        "hopper.disable-move-event": { "name": "Don't notify plugins about hoppers", "kind": "switch", "default": "false", "help": "Much faster, but plugins that protect chests stop working." },
+        "hopper.ignore-occluding-blocks": { "name": "Hoppers ignore items inside solid blocks", "kind": "switch", "default": "false" },
+        "lootables.auto-replenish": { "name": "Refill loot chests", "kind": "switch", "default": "false" },
+        "lootables.refresh-min": { "name": "Minimum refill time", "kind": "text", "default": "12h", "help": "A number followed by d, h, m or s, for example 12h.", "pattern": "^\\d+[dhms]$" },
+        "lootables.refresh-max": { "name": "Maximum refill time", "kind": "text", "default": "2d", "help": "A number followed by d, h, m or s, for example 12h.", "pattern": "^\\d+[dhms]$" },
+        "lootables.max-refills": { "name": "Maximum refills per chest", "kind": "int", "default": "-1", "help": "-1 means unlimited." },
+        "lootables.restrict-player-reloot": { "name": "Each player can loot a chest only once", "kind": "switch", "default": "true" }
+      }
+    },
+    {
+      "name": "World",
+      "fields": {
+        "environment.disable-thunder": { "name": "Disable thunderstorms", "kind": "switch", "default": "false" },
+        "environment.disable-ice-and-snow": { "name": "Disable ice and snow formation", "kind": "switch", "default": "false" },
+        "environment.disable-explosion-knockback": { "name": "Disable explosion knockback", "kind": "switch", "default": "false" },
+        "environment.optimize-explosions": { "name": "Faster explosions", "kind": "switch", "default": "false" },
+        "environment.nether-ceiling-void-damage-height": { "name": "Nether ceiling damage height", "kind": "int", "default": "disabled", "help": "Keeps players off the Nether roof.", "words": [ "disabled" ], "unit": "blocks" },
+        "environment.water-over-lava-flow-speed": { "kind": "int", "default": "5" },
+        "environment.portal-search-radius": { "kind": "int", "default": "128", "unit": "blocks" },
+        "environment.portal-create-radius": { "kind": "int", "default": "16", "unit": "blocks" },
+        "environment.treasure-maps.enabled": { "name": "Enable treasure maps", "kind": "switch", "default": "true" },
+        "environment.fire-tick-delay": { "kind": "int", "default": "30", "unit": "ticks" },
+        "max-growth-height.cactus": { "name": "Maximum cactus height", "kind": "int", "default": "3", "min": 1, "unit": "blocks" },
+        "max-growth-height.reeds": { "name": "Maximum sugar cane height", "kind": "int", "default": "3", "min": 1, "unit": "blocks" },
+        "max-growth-height.bamboo.max": { "name": "Maximum bamboo height", "kind": "int", "default": "16", "min": 1, "unit": "blocks" },
+        "spawn.allow-using-signs-inside-spawn-protection": { "name": "Allow signs in the protected spawn area", "kind": "switch", "default": "false" },
+        "misc.disable-end-credits": { "name": "Skip the credits after the End", "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "Performance",
+      "fields": {
+        "chunks.auto-save-interval": { "name": "World save interval", "kind": "int", "default": "default", "help": "\"default\" uses the interval from bukkit.yml.", "words": [ "default" ], "unit": "ticks" },
+        "chunks.max-auto-save-chunks-per-tick": { "name": "Maximum chunks saved per tick", "kind": "int", "default": "24", "min": 1 },
+        "chunks.delay-chunk-unloads-by": { "name": "Delay before unloading chunks", "kind": "text", "default": "10s", "help": "A number followed by d, h, m or s, for example 12h.", "pattern": "^\\d+[dhms]$" },
+        "chunks.prevent-moving-into-unloaded-chunks": { "name": "Keep players out of unloaded chunks", "kind": "switch", "default": "false" },
+        "chunks.entity-per-chunk-save-limit.experience_orb": { "kind": "int", "default": "-1" },
+        "misc.redstone-implementation": { "name": "Redstone", "kind": "choice", "default": "VANILLA", "choices": { "VANILLA": "Vanilla", "EIGENCRAFT": "Eigencraft", "ALTERNATE_CURRENT": "Alternate Current" }, "help": "The other options can be much faster." },
+        "misc.update-pathfinding-on-block-update": { "name": "Recalculate creature paths when a block changes", "kind": "switch", "default": "true", "help": "Turning this off saves the server a little work." },
+        "tick-rates.grass-spread": { "name": "Time between grass spread attempts", "kind": "int", "default": "1", "help": "Longer intervals mean less work for the server.", "min": 1, "unit": "ticks" },
+        "tick-rates.container-update": { "kind": "int", "default": "1", "unit": "ticks" },
+        "tick-rates.mob-spawner": { "name": "Time between spawner checks", "kind": "int", "default": "1", "help": "Longer intervals mean less work for the server.", "unit": "ticks" },
+        "tick-rates.dry-farmland": { "kind": "int", "default": "1", "unit": "ticks" },
+        "tick-rates.wet-farmland": { "kind": "int", "default": "1", "unit": "ticks" },
+        "unsupported-settings.disable-world-ticking-when-empty": { "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "Fixes",
+      "fields": {
+        "fixes.disable-unloaded-chunk-enderpearl-exploit": { "kind": "switch", "default": "false" },
+        "fixes.falling-block-height-nerf": { "name": "Remove falling blocks above", "kind": "int", "default": "disabled", "words": [ "disabled" ], "unit": "blocks" },
+        "fixes.tnt-entity-height-nerf": { "name": "Remove lit TNT above", "kind": "int", "default": "disabled", "words": [ "disabled" ], "unit": "blocks" },
+        "fixes.prevent-tnt-from-moving-in-water": { "name": "Water doesn't move TNT", "kind": "switch", "default": "false" },
+        "fixes.fix-items-merging-through-walls": { "kind": "switch", "default": "false" },
+        "fixes.split-overstacked-loot": { "kind": "switch", "default": "true" }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Optimized for a small machine",
+      "about": "Reduces server load in ways few people notice.",
+      "values": {
+        "collisions.max-entity-collisions": "2", "environment.optimize-explosions": "true", "chunks.max-auto-save-chunks-per-tick": "8", "tick-rates.grass-spread": "4", "tick-rates.mob-spawner": "2", "entities.behavior.zombies-target-turtle-eggs": "false", "misc.update-pathfinding-on-block-update": "false", "chunks.prevent-moving-into-unloaded-chunks": "true"
+      }
+    }
+  ]
+}

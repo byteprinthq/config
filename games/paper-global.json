@@ -1,0 +1,80 @@
+{
+  "id": "paper-global",
+  "game": "Paper",
+  "name": "Whole server",
+  "paths": [
+    "config/paper-global.yml"
+  ],
+  "format": "yaml",
+  "sources": [
+    "https://docs.papermc.io/paper/reference/global-configuration"
+  ],
+  "groups": [
+    {
+      "name": "Behind a proxy",
+      "fields": {
+        "proxies.velocity.enabled": { "name": "Behind a Velocity proxy", "kind": "switch", "default": "false", "help": "For Velocity's \"modern\" forwarding. Both sides need the same secret." },
+        "proxies.velocity.secret": { "name": "Secret shared with Velocity", "kind": "secret", "default": "", "help": "The contents of the proxy's forwarding.secret file." },
+        "proxies.velocity.online-mode": { "name": "Velocity verifies accounts", "kind": "switch", "default": "true", "help": "Must match \"online-mode\" on the proxy." },
+        "proxies.bungee-cord.online-mode": { "name": "BungeeCord verifies accounts", "kind": "switch", "default": "true", "help": "Must match \"online-mode\" on the proxy." },
+        "proxies.proxy-protocol": { "name": "HAProxy protocol", "kind": "switch", "default": "false", "help": "Only for HAProxy or a similar proxy in front of the server. Not related to Velocity or BungeeCord." }
+      }
+    },
+    {
+      "name": "Chunks",
+      "fields": {
+        "chunk-loading-basic.player-max-chunk-load-rate": { "name": "Chunks loaded per second and player", "kind": "number", "default": "100", "help": "-1 removes the limit." },
+        "chunk-loading-basic.player-max-chunk-send-rate": { "name": "Chunks sent per second and player", "kind": "number", "default": "75", "help": "-1 removes the limit." },
+        "chunk-loading-basic.player-max-chunk-generate-rate": { "name": "New chunks generated per second and player", "kind": "number", "default": "-1.0", "help": "-1 removes the limit." },
+        "chunk-loading-advanced.auto-config-send-distance": { "name": "Respect each player's view distance", "kind": "switch", "default": "true" },
+        "chunk-loading-advanced.player-max-concurrent-chunk-generates": { "kind": "int", "default": "0" },
+        "chunk-loading-advanced.player-max-concurrent-chunk-loads": { "kind": "int", "default": "0" },
+        "chunk-system.io-threads": { "name": "Chunk I/O threads", "kind": "int", "default": "-1", "help": "-1 uses a single thread." },
+        "chunk-system.worker-threads": { "name": "Chunk worker threads", "kind": "int", "default": "-1", "help": "-1 lets the server choose." }
+      }
+    },
+    {
+      "name": "Messages for players",
+      "fields": {
+        "messages.no-permission": { "name": "No permission", "kind": "text", "help": "Written in MiniMessage, for example <red>text</red>." },
+        "messages.kick.connection-throttle": { "name": "Reconnecting too quickly", "kind": "text", "default": "Connection throttled! Please wait before reconnecting.", "help": "Written in MiniMessage, for example <red>text</red>." },
+        "messages.kick.authentication-servers-down": { "name": "Account servers unavailable", "kind": "text", "default": "<lang:multiplayer.disconnect.authservers_down>", "help": "Written in MiniMessage, for example <red>text</red>." },
+        "messages.kick.flying-player": { "name": "Kicked for flying", "kind": "text", "default": "<lang:multiplayer.disconnect.flying>", "help": "Written in MiniMessage, for example <red>text</red>." },
+        "messages.kick.flying-vehicle": { "kind": "text" },
+        "messages.use-display-name-in-quit-message": { "name": "Use plugin display names in quit messages", "kind": "switch", "default": "false" }
+      }
+    },
+    {
+      "name": "Other",
+      "fields": {
+        "misc.max-joins-per-tick": { "name": "Players joining at the same moment", "kind": "int", "default": "5", "help": "The others wait briefly. No one is kicked.", "min": 1 },
+        "misc.enable-nether": { "name": "Enable the Nether", "kind": "switch", "default": "true" },
+        "player-auto-save.rate": { "name": "Player save interval", "kind": "int", "default": "-1", "help": "-1 uses the interval from bukkit.yml.", "unit": "ticks" },
+        "player-auto-save.max-per-tick": { "kind": "int", "default": "-1" },
+        "misc.compression-level": { "kind": "int", "default": "default", "words": [ "default" ] },
+        "misc.region-file-cache-size": { "kind": "int", "default": "256" },
+        "misc.catchup-ticks": { "kind": "int", "default": "default", "words": [ "default" ] },
+        "misc.prevent-negative-villager-demand": { "name": "Limit villager discounts", "kind": "switch", "default": "false" },
+        "misc.use-alternative-luck-formula": { "kind": "switch", "default": "false" },
+        "misc.use-dimension-type-for-custom-spawners": { "kind": "switch", "default": "false" },
+        "packet-limiter.all-packets.max-packet-rate": { "kind": "number", "default": "500.0" },
+        "packet-limiter.all-packets.interval": { "kind": "number", "default": "7.0", "unit": "seconds" },
+        "packet-limiter.all-packets.action": { "name": "When a player exceeds the packet limit", "kind": "choice", "default": "KICK", "choices": { "KICK": "Kick the player", "DROP": "Ignore the extra packets" } }
+      }
+    },
+    {
+      "name": "Blocks and console",
+      "fields": {
+        "block-updates.disable-noteblock-updates": { "kind": "switch", "default": "false" },
+        "block-updates.disable-tripwire-updates": { "kind": "switch", "default": "false" },
+        "block-updates.disable-mushroom-block-updates": { "kind": "switch", "default": "false" },
+        "block-updates.disable-chorus-plant-updates": { "kind": "switch", "default": "false" },
+        "console.enable-brigadier-highlighting": { "name": "Highlight commands in the console", "kind": "switch", "default": "true" },
+        "console.enable-brigadier-completions": { "kind": "switch", "default": "true" },
+        "console.has-all-permissions": { "name": "Give the console all permissions", "kind": "switch", "default": "false" },
+        "commands.ride-command-allow-player-as-vehicle": { "kind": "switch", "default": "false" },
+        "item-validation.resolve-selectors-in-books": { "name": "Resolve selectors in books", "kind": "switch", "default": "false", "help": "Leave this off. Players in creative mode could use it to crash the server." }
+      }
+    }
+  ]
+}

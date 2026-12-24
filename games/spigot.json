@@ -1,0 +1,92 @@
+{
+  "id": "spigot",
+  "game": "Spigot",
+  "name": "Creatures, items and messages",
+  "paths": [
+    "spigot.yml"
+  ],
+  "format": "yaml",
+  "sources": [
+    "https://docs.papermc.io/paper/reference/spigot-configuration"
+  ],
+  "groups": [
+    {
+      "name": "Messages for players",
+      "fields": {
+        "messages.whitelist": { "name": "Not on the whitelist", "kind": "text", "default": "You are not whitelisted on this server!" },
+        "messages.server-full": { "name": "Server full", "kind": "text", "default": "The server is full!", "help": "Use & for colors, for example &c." },
+        "messages.outdated-client": { "name": "Player's version is too old", "kind": "text", "default": "Outdated client! Please use {0}", "help": "{0} is replaced with the version." },
+        "messages.outdated-server": { "name": "Player's version is too new", "kind": "text", "default": "Outdated server! I'm still on {0}", "help": "{0} is replaced with the version." },
+        "messages.restart": { "name": "Server restarting", "kind": "text", "default": "Server is restarting" }
+      }
+    },
+    {
+      "name": "Creatures",
+      "fields": {
+        "world-settings.default.mob-spawn-range": { "name": "Spawn distance from players", "kind": "int", "default": "8", "unit": "chunks" },
+        "world-settings.default.entity-activation-range.animals": { "name": "Animal activation range", "kind": "int", "default": "32", "help": "Creatures farther away from players move less often. 0 means they all always move.", "unit": "blocks" },
+        "world-settings.default.entity-activation-range.monsters": { "name": "Monster activation range", "kind": "int", "default": "32", "help": "Creatures farther away from players move less often. 0 means they all always move.", "unit": "blocks" },
+        "world-settings.default.entity-activation-range.raiders": { "name": "Raider activation range", "kind": "int", "default": "64", "help": "Creatures farther away from players move less often. 0 means they all always move.", "unit": "blocks" },
+        "world-settings.default.entity-activation-range.villagers": { "kind": "int", "unit": "blocks" },
+        "world-settings.default.entity-activation-range.water": { "name": "Water animal activation range", "kind": "int", "default": "16", "help": "Creatures farther away from players move less often. 0 means they all always move.", "unit": "blocks" },
+        "world-settings.default.entity-activation-range.misc": { "name": "Activation range for everything else", "kind": "int", "default": "16", "help": "Creatures farther away from players move less often. 0 means they all always move.", "unit": "blocks" },
+        "world-settings.default.zombie-aggressive-towards-villager": { "name": "Zombies attack villagers", "kind": "switch", "default": "true" },
+        "world-settings.default.enable-zombie-pigmen-portal-spawns": { "name": "Zombified piglins spawn from portals", "kind": "switch", "default": "true" }
+      }
+    },
+    {
+      "name": "Items and arrows",
+      "fields": {
+        "world-settings.default.item-despawn-rate": { "name": "Items despawn after", "kind": "int", "default": "6000", "unit": "ticks" },
+        "world-settings.default.arrow-despawn-rate": { "name": "Arrows despawn after", "kind": "int", "default": "1200", "unit": "ticks" },
+        "world-settings.default.trident-despawn-rate": { "name": "Tridents despawn after", "kind": "int", "default": "1200", "unit": "ticks" },
+        "world-settings.default.merge-radius.item": { "name": "Item merge radius", "kind": "number", "default": "0.5", "help": "Items close together on the ground are merged into one stack.", "unit": "blocks" },
+        "world-settings.default.merge-radius.exp": { "name": "Experience merge radius", "kind": "number", "default": "-1", "unit": "blocks" },
+        "world-settings.default.hopper-amount": { "name": "Items a hopper moves at once", "kind": "int", "default": "1", "min": 1 },
+        "world-settings.default.ticks-per.hopper-transfer": { "name": "Hopper transfer delay", "kind": "int", "default": "8", "min": 1, "unit": "ticks" },
+        "world-settings.default.ticks-per.hopper-check": { "name": "Hopper check delay", "kind": "int", "default": "1", "min": 1, "unit": "ticks" }
+      }
+    },
+    {
+      "name": "Hunger",
+      "fields": {
+        "world-settings.default.hunger.jump-walk-exhaustion": { "name": "Jumping", "kind": "number", "default": "0.05", "help": "Higher numbers make players hungry faster." },
+        "world-settings.default.hunger.jump-sprint-exhaustion": { "name": "Jumping while sprinting", "kind": "number", "default": "0.2", "help": "Higher numbers make players hungry faster." },
+        "world-settings.default.hunger.combat-exhaustion": { "name": "Attacking", "kind": "number", "default": "0.1", "help": "Higher numbers make players hungry faster." },
+        "world-settings.default.hunger.regen-exhaustion": { "name": "Regenerating health", "kind": "number", "default": "6.0", "help": "Higher numbers make players hungry faster." },
+        "world-settings.default.hunger.swim-multiplier": { "name": "Swimming", "kind": "number", "default": "0.01", "help": "Higher numbers make players hungry faster." },
+        "world-settings.default.hunger.sprint-multiplier": { "name": "Sprinting", "kind": "number", "default": "0.1", "help": "Higher numbers make players hungry faster." },
+        "world-settings.default.hunger.other-multiplier": { "name": "Walking", "kind": "number", "default": "0.0", "help": "Higher numbers make players hungry faster." }
+      }
+    },
+    {
+      "name": "Server",
+      "fields": {
+        "settings.bungeecord": { "name": "Behind a BungeeCord proxy", "kind": "switch", "default": "false", "help": "Only turn this on if the server can't be reached without the proxy. Otherwise people can impersonate others." },
+        "settings.timeout-time": { "name": "Treat the server as crashed after", "kind": "int", "default": "60", "unit": "seconds" },
+        "settings.restart-on-crash": { "name": "Run the script below after a crash", "kind": "switch", "default": "true" },
+        "settings.restart-script": { "name": "Restart script", "kind": "text", "default": "./start.sh" },
+        "settings.sample-count": { "name": "Names shown when hovering over the player count", "kind": "int", "default": "12", "min": 0 },
+        "settings.player-shuffle": { "kind": "int", "default": "0", "unit": "ticks" },
+        "settings.user-cache-size": { "kind": "int", "default": "1000" },
+        "settings.netty-threads": { "kind": "int", "default": "4" },
+        "settings.moved-too-quickly-multiplier": { "kind": "number", "default": "10.0" },
+        "settings.moved-wrongly-threshold": { "kind": "number", "default": "0.0625" },
+        "settings.log-villager-deaths": { "name": "Log villager deaths", "kind": "switch", "default": "true" },
+        "settings.log-named-deaths": { "name": "Log deaths of named creatures", "kind": "switch", "default": "true" },
+        "settings.save-user-cache-on-stop-only": { "kind": "switch", "default": "false" },
+        "settings.debug": { "kind": "switch", "default": "false" },
+        "advancements.disable-saving": { "name": "Don't save advancements", "kind": "switch", "default": "false" }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Optimized for a small machine",
+      "about": "Creatures far from players move less often.",
+      "values": {
+        "world-settings.default.mob-spawn-range": "5", "world-settings.default.entity-activation-range.animals": "16", "world-settings.default.entity-activation-range.monsters": "24", "world-settings.default.entity-activation-range.water": "8", "world-settings.default.entity-activation-range.misc": "8", "world-settings.default.merge-radius.item": "3.5"
+      }
+    }
+  ]
+}

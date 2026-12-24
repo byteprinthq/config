@@ -1,0 +1,63 @@
+{
+  "id": "bukkit",
+  "game": "Bukkit",
+  "name": "Spawning and saving",
+  "paths": [
+    "bukkit.yml"
+  ],
+  "format": "yaml",
+  "sources": [
+    "https://docs.papermc.io/paper/reference/bukkit-configuration"
+  ],
+  "groups": [
+    {
+      "name": "Spawn limits",
+      "fields": {
+        "spawn-limits.monsters": { "name": "Monsters", "kind": "int", "default": "70" },
+        "spawn-limits.animals": { "name": "Animals", "kind": "int", "default": "10" },
+        "spawn-limits.water-animals": { "name": "Water animals", "kind": "int", "default": "5" },
+        "spawn-limits.water-ambient": { "name": "Fish", "kind": "int", "default": "20" },
+        "spawn-limits.water-underground-creature": { "name": "Underground water animals", "kind": "int", "default": "5" },
+        "spawn-limits.axolotls": { "name": "Axolotls", "kind": "int", "default": "5" },
+        "spawn-limits.ambient": { "name": "Bats", "kind": "int", "default": "15" }
+      }
+    },
+    {
+      "name": "Spawn frequency",
+      "fields": {
+        "ticks-per.animal-spawns": { "name": "Time between animal spawns", "kind": "int", "default": "400", "help": "-1 uses Minecraft's default.", "unit": "ticks" },
+        "ticks-per.monster-spawns": { "name": "Time between monster spawns", "kind": "int", "default": "1", "help": "-1 uses Minecraft's default.", "unit": "ticks" },
+        "ticks-per.water-spawns": { "kind": "int", "default": "1", "unit": "ticks" },
+        "ticks-per.water-ambient-spawns": { "kind": "int", "default": "1", "unit": "ticks" },
+        "ticks-per.water-underground-creature-spawns": { "kind": "int", "default": "1", "unit": "ticks" },
+        "ticks-per.axolotl-spawns": { "kind": "int", "default": "1", "unit": "ticks" },
+        "ticks-per.ambient-spawns": { "kind": "int", "default": "1", "unit": "ticks" },
+        "ticks-per.autosave": { "name": "World save interval", "kind": "int", "default": "6000", "help": "-1 turns saving off.", "unit": "ticks" }
+      }
+    },
+    {
+      "name": "Other",
+      "fields": {
+        "settings.allow-end": { "name": "Enable the End", "kind": "switch", "default": "true" },
+        "settings.connection-throttle": { "name": "Delay between connections from the same address", "kind": "int", "default": "4000", "unit": "ms" },
+        "settings.shutdown-message": { "name": "Shutdown message", "kind": "text", "default": "Server closed" },
+        "settings.warn-on-overload": { "name": "Warn in the console when the server can't keep up", "kind": "switch", "default": "true" },
+        "settings.query-plugins": { "name": "Show plugin names in the query", "kind": "switch", "default": "true" },
+        "settings.update-folder": { "name": "Plugin update folder", "kind": "text", "default": "update" },
+        "settings.permissions-file": { "kind": "text", "default": "permissions.yml" },
+        "settings.use-map-color-cache": { "kind": "switch", "default": "true" },
+        "settings.minimum-api": { "kind": "text", "default": "none" },
+        "settings.world-container": { "kind": "text" }
+      }
+    }
+  ],
+  "sets": [
+    {
+      "name": "Optimized for a small machine",
+      "about": "Fewer creatures at once, and more time between spawn attempts.",
+      "values": {
+        "spawn-limits.monsters": "40", "spawn-limits.animals": "8", "spawn-limits.water-ambient": "8", "spawn-limits.ambient": "1", "ticks-per.monster-spawns": "4"
+      }
+    }
+  ]
+}
