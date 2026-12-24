@@ -39,7 +39,7 @@ final class ServerFiles
                 $all[$file['name']] = ! ($file['file'] ?? true);
             });
         } catch (DaemonConnectionException $problem) {
-            if (! in_array($problem->getStatusCode(), [400, 404], true)) {
+            if (! $this->missing($problem, $folder)) {
                 throw $problem;
             }
         }
@@ -98,11 +98,21 @@ final class ServerFiles
         } catch (FileSizeTooLargeException) {
             throw new Refused('large');
         } catch (DaemonConnectionException $problem) {
-            throw match ($problem->getStatusCode()) {
-                400, 404 => new Refused('gone', status: 404),
-                default => $problem,
-            };
+            throw $this->missing($problem, $path) ? new Refused('gone', status: 404) : $problem;
         }
+    }
+
+    /** Wings 1.13 answers 500, not 404, for a file or folder that is not there. The folder above says whether it is. */
+    private function missing(DaemonConnectionException $problem, string $path): bool
+    {
+        if ($problem->getStatusCode() !== 500 || $path === '') {
+            return in_array($problem->getStatusCode(), [400, 404], true);
+        }
+        // Looked anew: it may have been listed before it was deleted.
+        $this->seen = [];
+        $above = dirname($path);
+
+        return ! array_key_exists(basename($path), $this->in($above === '.' ? '' : $above));
     }
 
     /** The panel writes it, and its activity log says so. */

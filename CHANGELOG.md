@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- A file or folder that was deleted while the page was open is said to be gone. Before, the page said the machine could not be reached (Wings 1.13 answers such a question with a plain error)
+
 ## 1.0.0
 
 - With Plans: open or closed per game and egg.

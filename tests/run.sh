@@ -43,6 +43,7 @@ setup() {
 }
 
 part units 600 units.php
+part gone 100 gone.php
 if wanted panel; then
     docker exec "$box" sh -c "rm -rf /tmp/config-files && cp -r $d/tests/files /tmp/config-files"
     part panel 1100 panel.php
