@@ -9,6 +9,7 @@ import Saving, { type Work } from './Saving';
 import Sets from './Sets';
 import Versions from './Versions';
 import { stopOf, useWords } from './words';
+import { useAddress, sure } from './step';
 
 const NONE: Draft = {};
 
@@ -16,7 +17,7 @@ export default function Page() {
     const { t, silent, dir, problem } = useWords();
     const { uuid, identifier } = useCurrentServerRequired().attributes;
     const client = useQueryClient();
-    const [picked, setPicked] = useState<string | null>(null);
+    const [picked, setPicked] = useAddress('file');
     const [drafts, setDrafts] = useState<Record<string, Draft>>({});
     const [search, setSearch] = useState('');
     const [absent, setAbsent] = useState(false);
@@ -48,7 +49,8 @@ export default function Page() {
         const fields = new Map(fieldsOf(one.form).map((field) => [field.key, field]));
         return Object.entries(one.draft).some(([key, value]) => fields.has(key) && check(fields.get(key)!, value));
     });
-    useNavigationBlocker(count > 0, { message: t('leave') });
+    // From one file to the other nothing is lost: what is typed stays until it is saved.
+    useNavigationBlocker(count > 0, { confirm: ({ current, next }) => current.pathname === next.pathname || sure(t('leave'))() });
 
     const put = (of: string, values: Record<string, Value | undefined>) =>
         setDrafts((all) => {

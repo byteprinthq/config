@@ -34,7 +34,10 @@ final class ConfigProvider extends ExtensionProvider
             Setting::make('keep', 'keep', 20, ['integer', 'between:1,200'])->field('number')
                 ->label('Saved versions')->help('How many earlier versions of each file are kept. The oldest goes when a new one comes.'),
         ]));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The panel takes away the files and the settings. Tables are ours to take, while the migrations are still here.
         Event::listen(ExtensionRemoving::class, function (ExtensionRemoving $event): void {
             if ($event->manifest->id !== $this->id()) {

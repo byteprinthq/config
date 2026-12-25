@@ -101,7 +101,7 @@ final class ConfigController
                     $values = $options?->with($changes);
                     $after = $options === null ? $now->with($changes)->bytes() : '';
                     $this->keep($request, $server, $path, $before, 'change', array_keys($changes));
-                    $options === null ? (new ServerFiles($server))->write($path, $after) : $options->store($values);
+                    $options === null ? (new ServerFiles($server))->write($path, $after, $before) : $options->store($values);
                     $this->log($server, 'change', $path, array_keys($changes));
                 }
 
@@ -184,7 +184,7 @@ final class ConfigController
                 } else {
                     $old = $this->unlocked(Document::open($kept->bytes(), $game->format()), $now, $locks);
                     $this->keep($request, $server, $path, $before, 'back', []);
-                    (new ServerFiles($server))->write($path, $old->bytes());
+                    (new ServerFiles($server))->write($path, $old->bytes(), $before);
                 }
                 $this->log($server, 'back', $path);
 

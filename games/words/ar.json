@@ -355,6 +355,7 @@
   "World settings": "إعدادات العالم",
   "Description": "الوصف",
   "Join password": "كلمة مرور الانضمام",
+  "Keep it on English. With another language the panel cannot tell that the server has started, and it stays on Starting.": "اتركها على الإنجليزية. مع لغة أخرى لا تعرف اللوحة أن الخادم بدأ، ويبقى على «جارٍ التشغيل».",
   "Leave it empty to let anyone join.": "اتركها فارغة ليتمكن الجميع من الانضمام.",
   "Admin password": "كلمة مرور المشرفين",
   "Crossplay platforms": "منصات اللعب المشترك",

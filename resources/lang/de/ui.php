@@ -157,6 +157,7 @@ return [
         'chunks' => 'Chunks',
     ],
     'stops' => [
+        'disk_full' => 'Der Speicherplatz dieses Servers ist voll, deshalb wurde nichts geändert. Löschen Sie alte Dateien oder bitten Sie um mehr Platz und speichern Sie erneut.',
         'folder_full' => 'Dieser Ordner enthält mehr als 50 000 Dateien und Ordner, zu viele, um sie hier aufzulisten. Räume ihn per SFTP auf oder lösche den ganzen Ordner.',
         'gone' => 'Das gibt es nicht mehr.',
         'there' => 'Die Datei gibt es schon.',

@@ -157,6 +157,7 @@ return [
         'chunks' => 'chunks',
     ],
     'stops' => [
+        'disk_full' => 'Le disque de ce serveur est plein, rien n’a donc été modifié. Supprimez d’anciens fichiers ou demandez plus d’espace, puis enregistrez à nouveau.',
         'folder_full' => 'Ce dossier contient plus de 50 000 fichiers et dossiers, trop pour les lister ici. Videz-le par SFTP ou supprimez le dossier entier.',
         'gone' => 'Cela n’existe plus.',
         'there' => 'Le fichier existe déjà.',

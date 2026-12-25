@@ -356,6 +356,7 @@
   "World settings": "世界设置",
   "Description": "描述",
   "Join password": "加入密码",
+  "Keep it on English. With another language the panel cannot tell that the server has started, and it stays on Starting.": "请保留英语。使用其他语言时，面板无法识别服务器已启动，会一直停在“启动中”。",
   "Leave it empty to let anyone join.": "留空表示所有人都能加入。",
   "Admin password": "管理员密码",
   "Crossplay platforms": "跨平台联机的平台",

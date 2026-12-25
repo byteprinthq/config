@@ -356,6 +356,7 @@
   "World settings": "Настройки мира",
   "Description": "Описание",
   "Join password": "Пароль для входа",
+  "Keep it on English. With another language the panel cannot tell that the server has started, and it stays on Starting.": "Оставьте английский. С другим языком панель не поймёт, что сервер запустился, и останется в состоянии «Запускается».",
   "Leave it empty to let anyone join.": "Оставь пустым, чтобы зайти мог любой.",
   "Admin password": "Пароль администраторов",
   "Crossplay platforms": "Платформы для кроссплея",

@@ -355,6 +355,7 @@
   "World settings": "Welteinstellungen",
   "Description": "Beschreibung",
   "Join password": "Beitrittspasswort",
+  "Keep it on English. With another language the panel cannot tell that the server has started, and it stays on Starting.": "Lass es auf Englisch. Mit einer anderen Sprache erkennt das Panel nicht, dass der Server gestartet ist, und bleibt auf „Startet“.",
   "Leave it empty to let anyone join.": "Leer lassen, damit alle beitreten können.",
   "Admin password": "Admin-Passwort",
   "Crossplay platforms": "Plattformen für Crossplay",

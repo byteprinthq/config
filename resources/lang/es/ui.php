@@ -157,6 +157,7 @@ return [
         'chunks' => 'chunks',
     ],
     'stops' => [
+        'disk_full' => 'El disco de este servidor está lleno, así que no se ha cambiado nada. Borra archivos antiguos o pide más espacio y guarda de nuevo.',
         'folder_full' => 'Esta carpeta tiene más de 50 000 archivos y carpetas, demasiados para mostrarlos aquí. Vacíala por SFTP o elimina la carpeta entera.',
         'gone' => 'Esto ya no existe.',
         'there' => 'El archivo ya existe.',

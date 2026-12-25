@@ -7,6 +7,7 @@ namespace Config;
 use Pterodactyl\Contracts\Files\WritesFileContents;
 use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
 use Pterodactyl\Exceptions\Http\Server\FileSizeTooLargeException;
+use Pterodactyl\Facades\Activity;
 use Pterodactyl\Facades\Daemon;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Services\Daemon\FilesClient;
@@ -41,6 +42,16 @@ final class ServerFiles
         } catch (DaemonConnectionException $problem) {
             if (! $this->missing($problem, $folder)) {
                 throw $problem;
+            }
+        }
+
+        // A write that broke off between its two steps left only the file it had moved away. It goes back.
+        foreach (array_keys($all) as $name) {
+            $name = (string) $name;
+            if (str_ends_with($name, '.byp-old') && ! isset($all[$was = substr($name, 0, -8)])) {
+                $this->files->renameFiles('/', [['from' => ltrim("$folder/$name", '/'), 'to' => ltrim("$folder/$was", '/')]]);
+                $all[$was] = $all[$name];
+                unset($all[$name]);
             }
         }
 
@@ -115,11 +126,80 @@ final class ServerFiles
         return ! array_key_exists(basename($path), $this->in($above === '.' ? '' : $above));
     }
 
-    /** The panel writes it, and its activity log says so. */
-    public function write(string $path, string $bytes): void
+    /**
+     * Never leaves a cut file: the new one is written beside the old one, measured, and only then takes its place.
+     * The panel's activity log says that it was written.
+     *
+     * @param  string|null  $expect  what the file is thought to hold: when it holds something else by then, nothing is written
+     *
+     * @throws Refused disk_full or changed
+     */
+    public function write(string $path, string $bytes, ?string $expect = null): void
     {
-        app(WritesFileContents::class)->write($this->server, '/'.$path, $bytes);
+        // Puts back what a write that broke off left behind, before anything is measured.
         $this->seen = [];
+        $this->in(dirname($path) === '.' ? '' : dirname($path));
+        $there = $this->entry($path);
+        // A link to a file elsewhere has to stay a link.
+        if ($there['symlink'] ?? false) {
+            app(WritesFileContents::class)->write($this->server, '/'.$path, $bytes);
+            $this->seen = [];
+
+            return;
+        }
+        $new = "$path.byp-new";
+        $old = "$path.byp-old";
+        try {
+            $this->files->putContent('/'.$new, $bytes);
+        } catch (DaemonConnectionException) {
+            // A full disk answers like any other fault. Whether the node still answers is seen by asking for the size.
+        }
+        if (($this->entry($new)['size'] ?? null) !== strlen($bytes)) {
+            rescue(fn () => $this->files->deleteFiles('/', [$new]), report: false);
+            throw new Refused('disk_full', status: 507);
+        }
+        // The last look before the old one is moved away: the game or a person may have written meanwhile.
+        if ($expect !== null && ($there === null ? '' : $this->files->getContent('/'.$path, Document::LARGEST)) !== $expect) {
+            rescue(fn () => $this->files->deleteFiles('/', [$new]), report: false);
+            throw new Refused('changed', status: 409);
+        }
+        if ($there !== null) {
+            rescue(fn () => $this->files->deleteFiles('/', [$old]), report: false);
+            $this->files->renameFiles('/', [['from' => $path, 'to' => $old]]);
+        }
+        try {
+            $this->files->renameFiles('/', [['from' => $new, 'to' => $path]]);
+        } catch (DaemonConnectionException $problem) {
+            if ($there !== null) {
+                $this->files->renameFiles('/', [['from' => $old, 'to' => $path]]);
+            }
+            throw $problem;
+        }
+        if ($there !== null) {
+            rescue(fn () => $this->files->deleteFiles('/', [$old]), report: false);
+        }
+        Activity::event('server:file.write')->subject($this->server)->property('file', '/'.$path)->log();
+        $this->seen = [];
+    }
+
+    /** @return array<string, mixed>|null what the node says about one file; null when it is not there */
+    private function entry(string $path): ?array
+    {
+        $found = null;
+        $folder = dirname($path);
+        try {
+            Listing::each($this->server, $folder === '.' ? '/' : "/$folder", function (array $file) use (&$found, $path): void {
+                if ($file['name'] === basename($path)) {
+                    $found = $file;
+                }
+            });
+        } catch (DaemonConnectionException $problem) {
+            if (! $this->missing($problem, $folder === '.' ? '' : $folder)) {
+                throw $problem;
+            }
+        }
+
+        return $found;
     }
 
     public function remove(string $path): void
