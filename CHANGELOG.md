@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Smaller pages: the extension no longer brings its own copy of the request library
+
 ## 1.0.3
 
 - Each file has its own address: the browser's back button goes back to the file before, and a reload stays with the file.

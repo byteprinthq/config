@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Alert, Button, Card, Dialog, http, Input, PageContentBlock, PageHeading, Select, Spinner, toast } from '@pterodactyl/sdk';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { isAxiosError } from 'axios';
+import { answerOf } from './answer';
 import { useWords } from './words';
 
 interface Game {
@@ -53,7 +53,7 @@ export default function Owner() {
         try {
             await send.mutateAsync(async () => http.post<Data>(`${base}/games`, { text: await file.text() }));
         } catch (failure) {
-            const all = isAxiosError<{ problems?: Fault[] }>(failure) ? failure.response?.data?.problems : undefined;
+            const all = answerOf<{ problems?: Fault[] }>(failure)?.data?.problems;
             if (all) setFaults({ file: file.name, all });
             else toast.error(problem(failure));
         }

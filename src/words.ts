@@ -1,7 +1,7 @@
 import { http, useExtensionTranslation } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
-import { isAxiosError } from 'axios';
 import { httpErrorToHuman } from '@pterodactyl/sdk';
+import { answerOf } from './answer';
 
 type Texts = Record<string, string>;
 export type Say = (key: string, values?: Record<string, string | number>) => string;
@@ -68,7 +68,7 @@ export interface Stop {
 }
 
 export const stopOf = (error: unknown): Stop | null => {
-    const data: unknown = isAxiosError(error) ? error.response?.data : null;
+    const data: unknown = answerOf(error)?.data;
     return data && typeof data === 'object' && 'stop' in data ? (data as Stop) : null;
 };
 
